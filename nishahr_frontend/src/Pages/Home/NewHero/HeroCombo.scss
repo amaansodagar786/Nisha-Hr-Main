@@ -1,0 +1,84 @@
+@use "./heroVars" as *;
+
+.hc {
+    /* skyline is shorter now, so less space is needed at the bottom */
+    padding-bottom: calc(var(--sky-max-h) + 70px);
+
+    &__grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        grid-template-areas:
+            "copy  board"
+            "stats board";
+        column-gap: 60px;
+        row-gap: 40px;
+        align-content: center;
+        align-items: center;
+    }
+
+    &__copy {
+        grid-area: copy;
+        align-self: end;
+    }
+
+    &__board {
+        grid-area: board;
+        min-width: 0;
+    }
+
+    &__stats {
+        grid-area: stats;
+        align-self: start;
+    }
+
+    /* ECG sits low, behind everything, just above the skyline */
+    .hp-ecg {
+        bottom: calc(var(--sky-max-h) - 65px);
+        opacity: 0.55;
+    }
+
+    @media (max-width: 1199px) {
+        &__grid {
+            column-gap: 36px;
+        }
+    }
+
+    @media (max-width: 991px) {
+        padding-bottom: calc(var(--sky-max-h) + 70px);
+
+        &__grid {
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-areas:
+                "copy"
+                "board"
+                "stats";
+            row-gap: 34px;
+        }
+
+        &__copy,
+        &__stats {
+            align-self: auto;
+        }
+
+        .hp-text {
+            max-width: 620px;
+        }
+
+        .hp-ecg {
+            bottom: calc(var(--sky-max-h) - 65px);
+        }
+    }
+
+    @media (max-width: 767px) {
+        padding-bottom: calc(var(--sky-max-h) + 60px);
+
+        &__grid {
+            row-gap: 30px;
+        }
+
+        .hp-ecg {
+            bottom: calc(var(--sky-max-h) - 30px);
+            opacity: 0.4;
+        }
+    }
+}

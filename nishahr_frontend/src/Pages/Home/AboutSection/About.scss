@@ -1,0 +1,830 @@
+@import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap");
+
+$ink: #061634;
+$navy: #0b2a5b;
+$navy-deep: #071a3d;
+$blue: #1d4ea3;
+$gold: #c9a227;
+$gold-dark: #a8861f;
+$gold-light: #e6c65a;
+$white: #ffffff;
+$paper: #fffdf8;
+$muted: #51607a;
+
+$font-head: "Poppins", sans-serif;
+$font-body: "Inter", sans-serif;
+$font-script: "Dancing Script", cursive;
+$font-serif: "Lora", Georgia, serif;
+$ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+/* dark paper grain for the letter */
+$grain-dark: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.28  0 0 0 0 0.15  0 0 0 0.6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+
+.ab,
+.ab *,
+.ab *::before,
+.ab *::after {
+    box-sizing: border-box;
+}
+
+.ab {
+    position: relative;
+    overflow: hidden;
+    padding: 60px 0 50px;
+    background: linear-gradient(180deg, #ffffff 0%, #fbf8f1 50%, #f4f7fc 100%);
+    font-family: $font-body;
+    color: $navy;
+
+    &__wrap {
+        position: relative;
+        z-index: 2;
+        max-width: 1220px;
+        margin: 0 auto;
+        padding: 0 24px;
+    }
+
+    &__blob {
+        position: absolute;
+        border-radius: 50%;
+        pointer-events: none;
+
+        &--a {
+            top: -140px;
+            right: -140px;
+            width: 460px;
+            height: 460px;
+            background: radial-gradient(circle, rgba($gold, 0.16), transparent 68%);
+        }
+
+        &--b {
+            bottom: -180px;
+            left: -160px;
+            width: 480px;
+            height: 480px;
+            background: radial-gradient(circle, rgba($blue, 0.1), transparent 68%);
+        }
+    }
+
+    /* ---------- reveal ---------- */
+    .ab-reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        transition: opacity 0.9s ease, transform 0.9s $ease;
+        transition-delay: var(--d, 0s);
+
+        &.is-in {
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    /* the letter keeps its slight tilt */
+    .ab__letter.ab-reveal {
+        transform: translateY(28px) rotate(var(--rot, 0deg));
+
+        &.is-in {
+            transform: rotate(var(--rot, 0deg));
+        }
+
+        &.is-in:hover {
+            transform: rotate(0deg) translateY(-4px);
+            transition-delay: 0s;
+        }
+    }
+
+    /* ================= TOP GRID ================= */
+    &__grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+        gap: 80px;
+        align-items: center;
+    }
+
+    /* ================= ARCHES ================= */
+    &__art {
+        position: relative;
+        width: 100%;
+        max-width: 520px;
+        aspect-ratio: 1 / 1.2;
+        margin: 0 auto;
+    }
+
+    &__arch {
+        position: absolute;
+        overflow: visible;
+
+        img,
+        .ab__ph {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 999px 999px 26px 26px;
+        }
+
+        &--a {
+            top: 0;
+            left: 0;
+            width: 64%;
+            aspect-ratio: 3 / 4.1;
+
+            /* gold outline arch behind, slightly off, like a hand-placed frame */
+            &::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                transform: translate(-14px, 14px);
+                border: 2px solid rgba($gold, 0.8);
+                border-radius: 999px 999px 26px 26px;
+            }
+
+            img,
+            .ab__ph {
+                box-shadow: 0 30px 60px rgba($navy, 0.24);
+            }
+        }
+
+        &--b {
+            right: 0;
+            bottom: 0;
+            width: 52%;
+            aspect-ratio: 3 / 3.8;
+            animation: abBob 7s ease-in-out infinite;
+
+            img,
+            .ab__ph {
+                border: 6px solid $white;
+                box-shadow: 0 24px 50px rgba($navy, 0.3);
+            }
+        }
+    }
+
+    &__ph {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        text-align: center;
+        padding: 20px;
+        color: rgba($white, 0.8);
+        background: linear-gradient(160deg, $navy-deep, $navy 70%, #123a7a);
+
+        svg {
+            font-size: 44px;
+            color: $gold;
+        }
+
+        span {
+            font: 500 12.5px $font-body;
+        }
+    }
+
+    /* ---------- rotating seal ---------- */
+    &__seal {
+        position: absolute;
+        left: 50%;
+        top: 55%;
+        z-index: 3;
+        width: 25%;
+        min-width: 92px;
+        aspect-ratio: 1;
+        margin: -12.5% 0 0 -12.5%;
+        display: grid;
+        place-items: center;
+        filter: drop-shadow(0 12px 22px rgba($navy-deep, 0.35));
+
+        strong {
+            position: absolute;
+            font: 700 clamp(1.4rem, 2.6vw, 1.9rem) / 1 $font-head;
+            color: $navy-deep;
+        }
+    }
+
+    &__ring {
+        width: 100%;
+        height: 100%;
+        animation: abSpin 26s linear infinite;
+
+        .ab__sealBg {
+            fill: $white;
+            stroke: $gold;
+            stroke-width: 1.5;
+        }
+
+        .ab__sealIn {
+            fill: $gold-light;
+        }
+
+        text {
+            font: 600 7.4px $font-head;
+            letter-spacing: 0.08em;
+            fill: $navy;
+        }
+    }
+
+    /* ---------- hand-drawn note ---------- */
+    &__note {
+        position: absolute;
+        left: 6%;
+        bottom: 3%;
+        z-index: 3;
+        display: flex;
+        align-items: flex-start;
+        gap: 4px;
+        transform: rotate(-5deg);
+
+        span {
+            font: 700 1.25rem / 1 $font-script;
+            color: $gold-dark;
+            white-space: nowrap;
+        }
+
+        svg {
+            width: 62px;
+            height: 40px;
+            margin-top: -6px;
+            fill: none;
+            stroke: $gold-dark;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+
+            path {
+                stroke-dasharray: 1;
+                stroke-dashoffset: 1;
+                transition: stroke-dashoffset 1s ease 1s;
+            }
+        }
+    }
+
+    &__art.is-in &__note svg path {
+        stroke-dashoffset: 0;
+    }
+
+    /* ================= LETTER ================= */
+    &__letter {
+        --rot: -0.8deg;
+        position: relative;
+        padding: 58px 58px 46px;
+        border-radius: 10px;
+        background-color: $paper;
+        box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 34px 70px rgba($navy, 0.16), 0 8px 18px rgba($navy, 0.06);
+
+        /* paper grain */
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background-image: $grain-dark;
+            opacity: 0.07;
+            pointer-events: none;
+        }
+
+        /* folded corner */
+        &::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            width: 46px;
+            height: 46px;
+            border-radius: 0 0 10px 0;
+            background: linear-gradient(135deg, transparent 50%, #efe7d2 50%, #f7f1e1 100%);
+            box-shadow: -4px -4px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        >* {
+            position: relative;
+            z-index: 1;
+        }
+    }
+
+    /* washi tape */
+    &__tape {
+        position: absolute !important;
+        top: -15px;
+        left: 50%;
+        z-index: 2;
+        width: 130px;
+        height: 32px;
+        margin-left: -65px;
+        transform: rotate(-3deg);
+        background: repeating-linear-gradient(135deg,
+                rgba($gold-light, 0.75) 0 8px,
+                rgba($gold, 0.6) 8px 16px);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+        -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 4px, #000 calc(100% - 4px), transparent 100%);
+        mask-image: linear-gradient(90deg, transparent 0, #000 4px, #000 calc(100% - 4px), transparent 100%);
+    }
+
+    &__greet {
+        margin: 0 0 4px;
+        font: 700 2rem / 1.2 $font-script;
+        color: $gold-dark;
+    }
+
+    &__title {
+        margin: 0 0 24px;
+        font: 700 clamp(1.6rem, 2.6vw, 2.2rem) / 1.25 $font-head;
+        color: $navy;
+
+        em {
+            font-style: normal;
+            background: linear-gradient(90deg, $gold, $gold-light 70%, $gold);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+    }
+
+    &__text {
+        margin: 0 0 16px;
+        font: 400 16.5px / 1.85 $font-serif;
+        color: #38465f;
+
+        &--quote {
+            margin: 22px 0;
+            font: italic 500 1.25rem / 1.7 $font-serif;
+            color: $navy;
+        }
+
+        mark {
+            padding: 0 4px;
+            color: inherit;
+            background: linear-gradient(transparent 58%, rgba($gold-light, 0.7) 58%);
+            -webkit-box-decoration-break: clone;
+            box-decoration-break: clone;
+        }
+    }
+
+    &__foot {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-top: 28px;
+    }
+
+    &__sign {
+        span {
+            display: block;
+            font: 700 2.4rem / 1 $font-script;
+            color: $navy;
+            transform: rotate(-3deg);
+            transform-origin: left bottom;
+        }
+
+        svg {
+            display: block;
+            width: 150px;
+            height: 16px;
+            margin: 2px 0 6px;
+            fill: none;
+            stroke: $gold;
+            stroke-width: 2.4;
+            stroke-linecap: round;
+
+            path {
+                stroke-dasharray: 1;
+                stroke-dashoffset: 1;
+                transition: stroke-dashoffset 1.2s ease 0.9s;
+            }
+        }
+
+        small {
+            font: 500 12.5px $font-body;
+            color: $muted;
+        }
+    }
+
+    &__letter.is-in &__sign svg path {
+        stroke-dashoffset: 0;
+    }
+
+    &__btn {
+        position: relative;
+        overflow: hidden;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        height: 52px;
+        padding: 0 26px;
+        border: 0;
+        border-radius: 999px;
+        cursor: pointer;
+        font: 600 14.5px $font-head;
+        color: $navy-deep;
+        background: linear-gradient(135deg, $gold-light, $gold);
+        box-shadow: 0 10px 26px rgba($gold, 0.4);
+        transition: transform 0.35s $ease, box-shadow 0.35s;
+
+        &::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -80%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(100deg, transparent, rgba($white, 0.6), transparent);
+            transform: skewX(-20deg);
+            animation: abShine 4.5s ease-in-out infinite;
+        }
+
+        svg {
+            transition: transform 0.35s $ease;
+        }
+
+        &:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 34px rgba($gold, 0.55);
+
+            svg {
+                transform: translateX(4px);
+            }
+        }
+    }
+
+    /* ================= STATS STRIP ================= */
+    &__stats {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin-top: 96px;
+        padding: 38px 0;
+        border-top: 1px solid rgba($gold, 0.55);
+        border-bottom: 1px solid rgba($gold, 0.55);
+
+        /* small gold diamond on the top rule */
+        &::before {
+            content: "";
+            position: absolute;
+            top: -6px;
+            left: 50%;
+            width: 11px;
+            height: 11px;
+            margin-left: -5px;
+            transform: rotate(45deg);
+            background: $gold;
+        }
+    }
+
+    &__stat {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 0 20px;
+
+        &+& {
+            border-left: 1px solid rgba($navy, 0.12);
+        }
+
+        strong {
+            margin-top: 12px;
+            font: 700 clamp(2rem, 3.6vw, 3rem) / 1 $font-head;
+            color: $navy;
+        }
+
+        small {
+            margin-top: 8px;
+            font: 500 14px / 1.4 $font-body;
+            color: $muted;
+        }
+    }
+
+    &__statIcon {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 18px;
+        color: $gold-light;
+        background: linear-gradient(135deg, $navy, $blue);
+        box-shadow: 0 8px 18px rgba($navy, 0.25);
+        transition: transform 0.5s $ease;
+    }
+
+    &__stat:hover &__statIcon {
+        transform: rotate(-10deg) scale(1.1);
+    }
+
+    /* ================= HEALTHCARE MARQUEE ================= */
+    &__band {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        margin-top: 44px;
+        padding: 12px;
+        border-radius: 999px;
+        background: linear-gradient(120deg, $ink, $navy 65%, #14407f);
+        box-shadow: 0 22px 48px rgba($navy, 0.28);
+        border: 1px solid rgba($gold, 0.5);
+        overflow: hidden;
+    }
+
+    &__bandLabel {
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        height: 48px;
+        padding: 0 24px;
+        border-radius: 999px;
+        font: 600 14px $font-head;
+        white-space: nowrap;
+        color: $navy-deep;
+        background: linear-gradient(135deg, $gold-light, $gold);
+    }
+
+    &__marquee {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+        mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    }
+
+    &__track {
+        display: flex;
+        width: max-content;
+        animation: abMarquee 30s linear infinite;
+    }
+
+    &__band:hover &__track {
+        animation-play-state: paused;
+    }
+
+    &__role {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding-right: 28px;
+        font: 500 15px $font-body;
+        white-space: nowrap;
+        color: $white;
+
+        svg {
+            color: $gold-light;
+            font-size: 16px;
+        }
+
+        i {
+            width: 6px;
+            height: 6px;
+            margin-left: 18px;
+            border-radius: 50%;
+            background: $gold;
+        }
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1199px) {
+        &__grid {
+            gap: 56px;
+        }
+
+        &__letter {
+            padding: 50px 40px 40px;
+        }
+
+        &__foot {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+
+    /* tablet: arches first, letter below */
+    @media (max-width: 991px) {
+        padding: 90px 0 80px;
+
+        &__grid {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 70px;
+        }
+
+        &__art {
+            max-width: 480px;
+        }
+
+        &__letter {
+            --rot: -0.5deg;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        &__foot {
+            flex-direction: row;
+            align-items: flex-end;
+        }
+
+        &__stats {
+            margin-top: 80px;
+        }
+    }
+
+    /* mobile */
+    @media (max-width: 767px) {
+        padding: 70px 0 64px;
+
+        &__wrap {
+            padding: 0 16px;
+        }
+
+        &__grid {
+            gap: 56px;
+        }
+
+        &__art {
+            max-width: 340px;
+            aspect-ratio: 1 / 1.22;
+            padding: 0;
+        }
+
+        &__arch--a::before {
+            transform: translate(-9px, 9px);
+        }
+
+        &__arch--b img,
+        &__arch--b .ab__ph {
+            border-width: 4px;
+        }
+
+        &__seal {
+            min-width: 78px;
+
+            strong {
+                font-size: 1.25rem;
+            }
+        }
+
+        &__note {
+            left: 0;
+            bottom: -2%;
+
+            span {
+                font-size: 1.05rem;
+            }
+
+            svg {
+                width: 46px;
+                height: 30px;
+            }
+        }
+
+        &__letter {
+            --rot: 0deg;
+            padding: 44px 22px 34px;
+        }
+
+        &__tape {
+            width: 104px;
+            margin-left: -52px;
+        }
+
+        &__greet {
+            font-size: 1.7rem;
+        }
+
+        &__title {
+            margin-bottom: 18px;
+            font-size: 1.5rem;
+        }
+
+        &__text {
+            font-size: 15.5px;
+            line-height: 1.8;
+
+            &--quote {
+                font-size: 1.1rem;
+            }
+        }
+
+        &__foot {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 22px;
+        }
+
+        &__sign span {
+            font-size: 2.1rem;
+        }
+
+        &__btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* stats stay in 3 small columns */
+        &__stats {
+            margin-top: 64px;
+            padding: 28px 0;
+        }
+
+        &__stat {
+            padding: 0 8px;
+
+            strong {
+                margin-top: 10px;
+                font-size: 1.6rem;
+            }
+
+            small {
+                font-size: 11.5px;
+            }
+        }
+
+        &__statIcon {
+            width: 38px;
+            height: 38px;
+            font-size: 15px;
+        }
+
+        /* marquee: label on top, scrolling line below */
+        &__band {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 12px;
+            margin-top: 32px;
+            padding: 14px 0 16px;
+            border-radius: 24px;
+        }
+
+        &__bandLabel {
+            align-self: center;
+            height: 42px;
+            font-size: 13px;
+        }
+
+        &__role {
+            font-size: 14px;
+            padding-right: 22px;
+        }
+    }
+}
+
+/* ================= KEYFRAMES ================= */
+@keyframes abSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes abBob {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes abMarquee {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes abShine {
+
+    0%,
+    60% {
+        left: -80%;
+    }
+
+    100% {
+        left: 160%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ab .ab-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .ab__letter.ab-reveal {
+        transform: rotate(var(--rot, 0deg)) !important;
+    }
+
+    .ab *,
+    .ab *::before,
+    .ab *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .ab__track {
+        animation: none !important;
+    }
+}

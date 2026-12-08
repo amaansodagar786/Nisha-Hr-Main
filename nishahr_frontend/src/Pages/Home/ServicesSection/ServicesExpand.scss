@@ -1,0 +1,620 @@
+/* ---- shared variables + mixins (self-contained, no extra file needed) ---- */
+$navy: #0b2a5b;
+$navy-deep: #071a3d;
+$blue: #1d4ea3;
+$gold: #c9a227;
+$gold-dark: #a8861f;
+$gold-light: #e6c65a;
+$white: #ffffff;
+$muted: #51607a;
+$body-dark: #2a3d60;
+/* paragraph text on the light open card */
+
+$font-head: "Poppins", sans-serif;
+$font-body: "Inter", sans-serif;
+$ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+/* ---------- shared section base ---------- */
+@mixin svc-base {
+    position: relative;
+    overflow: hidden;
+    padding: 50px 0 0;
+    background: linear-gradient(180deg, #f4f7fc 0%, #ffffff 70%);
+    font-family: $font-body;
+    color: $navy;
+
+    &,
+    & *,
+    & *::before,
+    & *::after {
+        box-sizing: border-box;
+    }
+
+    &__wrap {
+        position: relative;
+        z-index: 2;
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 24px;
+    }
+
+    &__decor {
+        position: absolute;
+        top: -140px;
+        left: -140px;
+        width: 460px;
+        height: 460px;
+        border-radius: 50%;
+        pointer-events: none;
+        background: radial-gradient(circle, rgba($gold, 0.14), transparent 68%);
+    }
+
+    .sv-reveal {
+        opacity: 0;
+        transform: translateY(26px);
+        transition: opacity 0.9s ease, transform 0.9s $ease;
+        transition-delay: var(--d, 0s);
+
+        &.is-in {
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    @media (max-width: 991px) {
+        padding-top: 90px;
+    }
+
+    @media (max-width: 767px) {
+        padding-top: 70px;
+
+        &__wrap {
+            padding: 0 16px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .sv-reveal {
+            opacity: 1 !important;
+            transform: none !important;
+            transition: none !important;
+        }
+    }
+}
+
+/* ---------- shared header ---------- */
+@mixin svc-head {
+    &__head {
+        max-width: 760px;
+        margin: 0 auto 56px;
+        text-align: center;
+    }
+
+    &__label {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font: 600 14px $font-head;
+        letter-spacing: 0.04em;
+        color: $gold-dark;
+
+        &::before,
+        &::after {
+            content: "";
+            width: 38px;
+            height: 2px;
+        }
+
+        &::before {
+            background: linear-gradient(90deg, $gold, $gold-light);
+        }
+
+        &::after {
+            background: linear-gradient(90deg, $gold-light, $gold);
+        }
+
+        &--light {
+            color: $gold-light;
+
+            &::after {
+                display: none;
+            }
+        }
+    }
+
+    &__title {
+        margin: 16px 0 16px;
+        font: 700 clamp(1.8rem, 3.4vw, 2.8rem) / 1.2 $font-head;
+
+        em {
+            font-style: normal;
+            background: linear-gradient(90deg, $gold, $gold-light 70%, $gold);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+    }
+
+    &__sub {
+        margin: 0;
+        font: 400 16px / 1.75 $font-body;
+        color: $muted;
+    }
+
+    @media (max-width: 767px) {
+        &__head {
+            margin-bottom: 36px;
+        }
+
+        &__title {
+            font-size: 1.7rem;
+        }
+
+        &__sub {
+            font-size: 15px;
+        }
+    }
+}
+
+/* ---------- skyline image at the bottom ---------- */
+@mixin svc-skyline {
+    &__sky {
+        position: relative;
+        z-index: 1;
+        margin-top: 70px;
+        text-align: center;
+        line-height: 0;
+        pointer-events: none;
+
+        img {
+            width: min(100%, 760px);
+            height: auto;
+            mix-blend-mode: multiply;
+            /* white background disappears */
+            opacity: 0.95;
+        }
+    }
+
+    @media (max-width: 767px) {
+        &__sky {
+            margin-top: 44px;
+
+            img {
+                width: 100%;
+            }
+        }
+    }
+}
+
+/* ---- section styles ---- */
+
+.sx {
+    @include svc-base;
+    @include svc-head;
+    @include svc-skyline;
+
+    padding-bottom: 60px;
+
+    /* ================= MOBILE FIRST: accordion ================= */
+    &__row {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    &__item {
+        position: relative;
+        overflow: hidden;
+        border-radius: 20px;
+        color: $white;
+        background: linear-gradient(145deg, $navy-deep, $navy 70%, #123a7a);
+        border: 1.5px solid rgba($gold, 0.25);
+        transition: border-color 0.4s, box-shadow 0.4s, background-color 0.5s, color 0.4s;
+
+        /* gold glow, collapsed state only */
+        &::after {
+            content: "";
+            position: absolute;
+            top: -60px;
+            right: -60px;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba($gold, 0.22), transparent 70%);
+            pointer-events: none;
+            transition: opacity 0.4s;
+        }
+
+        /* OPEN = light card with dark text */
+        &.is-open {
+            color: $navy;
+            background: #f6f8fd;
+            border-color: rgba($gold, 0.8);
+            box-shadow: 0 18px 40px rgba($navy, 0.16);
+
+            &::after {
+                opacity: 0;
+            }
+        }
+    }
+
+    /* ---------- background image (visible only when open) ---------- */
+    &__bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background-color: #f6f8fd;
+        background-size: cover;
+        background-position: center right;
+        background-repeat: no-repeat;
+        opacity: 0;
+        transition: opacity 0.6s ease;
+        pointer-events: none;
+
+        /* white wash so the dark text stays readable on any image */
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba($white, 0.93) 0%, rgba($white, 0.86) 100%);
+        }
+    }
+
+    &__item.is-open &__bg {
+        opacity: 1;
+    }
+
+    &__headBtn {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-areas:
+            "icon name chev"
+            "icon sub  chev";
+        column-gap: 14px;
+        align-items: center;
+        padding: 16px 18px;
+        background: none;
+        border: 0;
+        color: inherit;
+        text-align: left;
+        cursor: pointer;
+    }
+
+    &__num {
+        display: none;
+    }
+
+    &__icon {
+        grid-area: icon;
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        font-size: 19px;
+        color: $navy-deep;
+        background: linear-gradient(135deg, $gold-light, $gold);
+    }
+
+    &__name {
+        grid-area: name;
+        font: 600 16.5px / 1.25 $font-head;
+    }
+
+    &__mSub {
+        grid-area: sub;
+        margin-top: 2px;
+        font: 400 12.5px $font-body;
+        color: $gold-light;
+        transition: color 0.4s;
+    }
+
+    &__chev {
+        grid-area: chev;
+        font-size: 14px;
+        color: $gold-light;
+        transition: transform 0.45s $ease, color 0.4s;
+    }
+
+    &__item.is-open &__mSub {
+        color: $gold-dark;
+    }
+
+    &__item.is-open &__chev {
+        transform: rotate(180deg);
+        color: $navy;
+    }
+
+    /* body collapses with grid rows (smooth height animation) */
+    &__body {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.55s $ease;
+    }
+
+    &__item.is-open &__body {
+        grid-template-rows: 1fr;
+    }
+
+    &__inner {
+        min-height: 0;
+        overflow: hidden;
+        padding: 0 18px;
+        opacity: 0;
+        transition: opacity 0.4s ease, padding 0.55s $ease;
+    }
+
+    &__item.is-open &__inner {
+        opacity: 1;
+        padding: 4px 18px 22px;
+    }
+
+    /* panel header parts are desktop only */
+    &__pIcon,
+    &__pTitle,
+    &__pSub {
+        display: none;
+    }
+
+    &__text {
+        margin: 0 0 16px;
+        font: 400 14.5px / 1.7 $font-body;
+        color: $body-dark;
+    }
+
+    &__points {
+        list-style: none;
+        margin: 0 0 18px;
+        padding: 0;
+        display: grid;
+        gap: 10px;
+
+        li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font: 500 14px / 1.4 $font-body;
+            color: $navy;
+
+            svg {
+                flex-shrink: 0;
+                margin-top: 2px;
+                font-size: 15px;
+                color: $gold-dark;
+            }
+        }
+    }
+
+    &__health {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 20px;
+        padding: 12px 14px;
+        border-radius: 12px;
+        border-left: 3px solid $gold;
+        background: rgba($gold, 0.14);
+        font: 400 13px / 1.55 $font-body;
+        color: $navy;
+
+        svg {
+            flex-shrink: 0;
+            margin-top: 2px;
+            color: $gold-dark;
+        }
+    }
+
+    &__btn {
+        position: relative;
+        overflow: hidden;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        height: 50px;
+        padding: 0 26px;
+        border: 0;
+        border-radius: 999px;
+        cursor: pointer;
+        font: 600 14.5px $font-head;
+        color: $navy-deep;
+        background: linear-gradient(135deg, $gold-light, $gold);
+        box-shadow: 0 10px 26px rgba($gold, 0.35);
+        transition: transform 0.35s $ease, box-shadow 0.35s;
+
+        svg {
+            transition: transform 0.35s $ease;
+        }
+
+        &:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 32px rgba($gold, 0.5);
+
+            svg {
+                transform: translateX(4px);
+            }
+        }
+    }
+
+    /* ================= TABLET: accordion, a bit roomier ================= */
+    @media (min-width: 768px) and (max-width: 991px) {
+        &__row {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        &__headBtn {
+            padding: 20px 24px;
+        }
+
+        &__item.is-open &__inner {
+            padding: 6px 24px 26px;
+        }
+
+        &__points {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        &__btn {
+            width: auto;
+        }
+    }
+
+    /* ================= DESKTOP: hover-expand cards ================= */
+    @media (min-width: 992px) {
+        padding-bottom: 70px;
+
+        &__row {
+            flex-direction: row;
+            gap: 14px;
+            min-height: 580px;
+        }
+
+        &__item {
+            flex: 1 1 0;
+            min-width: 0;
+            border-radius: 26px;
+            cursor: pointer;
+            transition: flex-grow 0.85s $ease, border-color 0.4s, box-shadow 0.5s, background-color 0.5s;
+
+            &.is-open {
+                flex-grow: 3.6;
+                background: #f6f8fd;
+                box-shadow: 0 28px 60px rgba($navy, 0.2);
+            }
+
+            &:not(.is-open):hover {
+                border-color: rgba($gold, 0.6);
+            }
+        }
+
+        /* on desktop the wash goes left (text side) to right (image side) */
+        &__bg::after {
+            background: linear-gradient(100deg,
+                    rgba($white, 0.96) 0%,
+                    rgba($white, 0.9) 42%,
+                    rgba($white, 0.45) 72%,
+                    rgba($white, 0.08) 100%);
+        }
+
+        /* collapsed rail:
+           number at the top, icon at the SAME height on every card,
+           name anchored at the bottom */
+        &__headBtn {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 30px 0;
+            transition: opacity 0.35s ease;
+        }
+
+        &__item.is-open &__headBtn {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        &__num {
+            display: block;
+            height: 20px;
+            font: 600 15px / 20px $font-head;
+            color: $gold-light;
+            letter-spacing: 0.08em;
+        }
+
+        &__icon {
+            flex-shrink: 0;
+            width: 56px;
+            height: 56px;
+            margin-top: 34px;
+            font-size: 23px;
+            transition: transform 0.5s $ease;
+        }
+
+        &__item:not(.is-open):hover &__icon {
+            transform: scale(1.12) rotate(-6deg);
+        }
+
+        &__name {
+            margin-top: auto;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            white-space: nowrap;
+            font-size: 18px;
+            letter-spacing: 0.02em;
+        }
+
+        &__mSub,
+        &__chev {
+            display: none;
+        }
+
+        /* expanded content: fixed width so text never reflows while animating */
+        &__body {
+            display: block;
+        }
+
+        &__inner {
+            width: clamp(340px, 34vw, 480px);
+            min-height: 0;
+            overflow: visible;
+            padding: 40px 34px 36px;
+            opacity: 0;
+            transform: translateX(24px);
+            transition: opacity 0.3s ease, transform 0.4s ease;
+        }
+
+        &__item.is-open &__inner {
+            padding: 40px 34px 36px;
+            opacity: 1;
+            transform: none;
+            transition: opacity 0.6s ease 0.3s, transform 0.7s $ease 0.3s;
+        }
+
+        &__pIcon {
+            display: grid;
+            place-items: center;
+            width: 60px;
+            height: 60px;
+            margin-bottom: 20px;
+            border-radius: 18px;
+            font-size: 25px;
+            color: $navy-deep;
+            background: linear-gradient(135deg, $gold-light, $gold);
+            box-shadow: 0 10px 24px rgba($gold, 0.4);
+        }
+
+        &__pTitle {
+            display: block;
+            margin: 0;
+            font: 700 clamp(1.5rem, 2.2vw, 1.9rem) / 1.2 $font-head;
+            color: $navy;
+        }
+
+        &__pSub {
+            display: block;
+            margin: 6px 0 16px;
+            font: 600 14px $font-body;
+            color: $gold-dark;
+        }
+
+        &__text {
+            font-size: 15px;
+            line-height: 1.75;
+        }
+
+        &__btn {
+            width: auto;
+            height: 52px;
+        }
+    }
+}
