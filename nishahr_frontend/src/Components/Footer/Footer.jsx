@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import {
     FaMapMarkerAlt,
     FaPhoneAlt,
@@ -7,13 +7,14 @@ import {
     FaFacebookF,
     FaInstagram,
     FaWhatsapp,
-    FaArrowUp,
     FaHospital,
     FaUserPlus,
     FaAngleRight,
 } from "react-icons/fa";
-import { RiHeartPulseFill } from "react-icons/ri";
+import BackToTop from "../BackToTop/BackToTop";
 import "./Footer.scss";
+import { useNavigate } from "react-router-dom";
+import logo from "../../assets/logo/footer-logo.png";
 
 /* >>> Skyline images: same files as the hero. Change names/paths if yours are different <<< */
 import skylineDesktop from "../../assets/hero/hero-skyline-desktop.png";
@@ -56,23 +57,23 @@ const MAP_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
 
 const goTo = (id) => {
     const el = document.getElementById(id);
-    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 10, behavior: "smooth" });
+    if (!el) return false;
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 10, behavior: "smooth" });
+    return true;
 };
 
-/* ------------------------------------------------------------------ */
-const Footer = ({ onRegisterClick }) => {
-    const [showTop, setShowTop] = useState(false);
 
-    useEffect(() => {
-        const onScroll = () => setShowTop(window.scrollY > 700);
-        onScroll();
-        window.addEventListener("scroll", onScroll, { passive: true });
-        return () => window.removeEventListener("scroll", onScroll);
-    }, []);
+const Footer = ({ onRegisterClick }) => {
+    const navigate = useNavigate();
+
+    /* scroll to the section; if it isn't on this page (like the 404), go to home */
+    const go = (id) => {
+        if (!goTo(id)) navigate("/");
+    };
 
     const jump = (e, id) => {
         e.preventDefault();
-        goTo(id);
+        go(id);
     };
 
     return (
@@ -88,12 +89,12 @@ const Footer = ({ onRegisterClick }) => {
                     </svg>
 
                     <div className="ft__ctaText">
-                        <h2>Ready to Build Your Team?</h2>
+                        <h2>Ready to Build Your Healthcare Team?</h2>
                         <p>Tell us what you need and we will take it from there.</p>
                     </div>
 
                     <div className="ft__ctaBtns">
-                        <button className="ft__btn ft__btn--navy" onClick={() => goTo("contact")}>
+                        <button className="ft__btn ft__btn--navy" onClick={() => go("contact")}>
                             <FaHospital /> Hire Medical Staff
                         </button>
                         <button className="ft__btn ft__btn--line" onClick={onRegisterClick}>
@@ -112,19 +113,13 @@ const Footer = ({ onRegisterClick }) => {
                         {/* brand */}
                         <div className="ft__brand">
                             <a href="#home" className="ft__logo" onClick={(e) => jump(e, "home")} aria-label="Nisha HR Solutions">
-                                <span className="ft__logoMark">
-                                    <RiHeartPulseFill />
-                                </span>
-                                <span className="ft__logoText">
-                                    <strong>NISHA</strong>
-                                    <small>HR Solutions</small>
-                                </span>
+                                <img src={logo} alt="Nisha HR Solutions" className="ft__logoImg" />
                             </a>
 
                             <p className="ft__tagline">Right People. Right Opportunity. Right Growth.</p>
                             <p className="ft__about">
-                                A recruitment and HR consultancy in Vadodara, helping hospitals and organisations find & hire
-                                right people.
+                                A recruitment and HR consultancy in Vadodara, helping hospitals and organisations find, hire and
+                                keep the right people.
                             </p>
 
                             <div className="ft__social">
@@ -216,14 +211,8 @@ const Footer = ({ onRegisterClick }) => {
                 </div>
             </div>
 
-            {/* back to top */}
-            {/* <button
-                className={`ft__top ${showTop ? "is-show" : ""}`}
-                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-                aria-label="Back to top"
-            >
-                <FaArrowUp />
-            </button> */}
+            {/* back to top + WhatsApp buttons */}
+            <BackToTop />
         </footer>
     );
 };

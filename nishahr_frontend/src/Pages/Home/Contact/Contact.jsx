@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import axios from "axios";
 import { Formik, Form, useField } from "formik";
 import * as Yup from "yup";
 import { ToastContainer, toast } from "react-toastify";
@@ -17,6 +18,19 @@ import {
     FaUserPlus,
 } from "react-icons/fa";
 import "./Contact.scss";
+
+/* ------------------------------------------------------------------ */
+/* API (set VITE_API_URL in the .env file of the frontend)             */
+/* ------------------------------------------------------------------ */
+const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:5000").replace(/\/+$/, "");
+
+/* friendly message for every kind of failure */
+const getErrorMessage = (err) => {
+    if (err?.response?.data?.message) return err.response.data.message; /* message sent by our backend */
+    if (err?.code === "ECONNABORTED") return "The server is taking too long to respond. Please try again.";
+    if (err?.request) return "Could not reach the server. Please check your internet connection and try again.";
+    return "Something went wrong. Please try again.";
+};
 
 /* ------------------------------------------------------------------ */
 /* CONTACT INFO                                                        */
@@ -52,9 +66,7 @@ const schema = Yup.object({
     name: Yup.string().trim().min(2, "Please enter at least 2 characters").required("Please tell us your name"),
     mobile: Yup.string()
         .required("Please enter your mobile number")
-        .test("valid-mobile", "Enter a valid 10-digit mobile number", (v) =>
-            /^(\+?91)?[6-9]\d{9}$/.test((v || "").replace(/[\s-]/g, ""))
-        ),
+        .test("valid-mobile", "Enter a valid 10-digit mobile number", (v) => /^(\+?91)?[6-9]\d{9}$/.test((v || "").replace(/[\s-]/g, ""))),
     email: Yup.string().trim().email("That email doesn't look right"),
     company: Yup.string().trim().max(80, "Keep it under 80 characters"),
     message: Yup.string().trim().max(500, "Keep it under 500 characters"),
@@ -75,15 +87,7 @@ const Field = ({ label, icon, textarea, required, maxLength, sanitize, ...props 
     return (
         <div className={`ct-field ${textarea ? "ct-field--area" : ""} ${error ? "has-error" : ""}`}>
             <span className="ct-field__icon">{icon}</span>
-            <Tag
-                {...field}
-                {...props}
-                onChange={onChange}
-                id={props.name}
-                placeholder=" "
-                maxLength={maxLength}
-                aria-invalid={!!error}
-            />
+            <Tag {...field} {...props} onChange={onChange} id={props.name} placeholder=" " maxLength={maxLength} aria-invalid={!!error} />
             <label htmlFor={props.name}>
                 {label}
                 {required && <b> *</b>}
@@ -126,7 +130,7 @@ const Contact = ({ onRegisterClick }) => {
                     }
                 });
             },
-            { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
+            { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
         );
         els.forEach((el) => io.observe(el));
         return () => io.disconnect();
@@ -142,14 +146,29 @@ const Contact = ({ onRegisterClick }) => {
     };
 
     const onSubmit = async (values, { resetForm, setSubmitting }) => {
-        /* TODO: replace with the real API call later */
-        await new Promise((r) => setTimeout(r, 900));
-        const first = values.name.trim().split(" ")[0];
-        toast.success(`Thank you, ${first}! We have received your message and will get back to you shortly.`, {
-            containerId: "contact",
-        });
-        resetForm();
-        setSubmitting(false);
+        try {
+            await axios.post(
+                `${API_URL}/contact`,
+                {
+                    name: values.name.trim(),
+                    mobile: values.mobile.trim(),
+                    email: values.email.trim(),
+                    company: values.company.trim(),
+                    message: values.message.trim(),
+                },
+                { timeout: 20000 },
+            );
+
+            const first = values.name.trim().split(" ")[0];
+            toast.success(`Thank you, ${first}! We have received your message and will get back to you shortly.`, {
+                containerId: "contact",
+            });
+            resetForm();
+        } catch (err) {
+            toast.error(getErrorMessage(err), { containerId: "contact" });
+        } finally {
+            setSubmitting(false);
+        }
     };
 
     return (
@@ -164,9 +183,7 @@ const Contact = ({ onRegisterClick }) => {
                     <h2 className="ct__title">
                         Let&apos;s Talk About Your <em>Next Hire</em>
                     </h2>
-                    <p className="ct__sub">
-                        Need staff for your hospital or organisation? Leave your details and we will call you back.
-                    </p>
+                    <p className="ct__sub">Need staff for your hospital or organisation? Leave your details and we will call you back.</p>
                 </div>
 
                 {/* ---------- split card ---------- */}
@@ -262,7 +279,12 @@ const Contact = ({ onRegisterClick }) => {
 
                                     <div className="ct__two">
                                         <Field name="email" type="email" label="Email Address" icon={<FaEnvelope />} autoComplete="email" />
-                                        <Field name="company" label="Company / Hospital Name" icon={<FaBuilding />} autoComplete="organization" />
+                                        <Field
+                                            name="company"
+                                            label="Company / Hospital Name"
+                                            icon={<FaBuilding />}
+                                            autoComplete="organization"
+                                        />
                                     </div>
 
                                     <Field name="message" label="Your Message" icon={<FaCommentDots />} textarea maxLength={500} />

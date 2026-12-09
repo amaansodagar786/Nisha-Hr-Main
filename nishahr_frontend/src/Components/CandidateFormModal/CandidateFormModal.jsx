@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import axios from "axios";
 import { Formik, useField } from "formik";
 import * as Yup from "yup";
 import {
@@ -35,10 +36,21 @@ import "./CandidateFormModal.scss";
 /* ------------------------------------------------------------------ */
 /* CONFIG                                                              */
 /* ------------------------------------------------------------------ */
+/* set VITE_API_URL in the .env file of the frontend */
+const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:5000").replace(/\/+$/, "");
+
 const PHONE_SHOW = "+91 89800 07848";
 const PHONE_TEL = "+918980007848";
 const MAX_MB = 5;
 const OK_EXT = ["pdf", "doc", "docx"];
+
+/* friendly message for every kind of failure */
+const getErrorMessage = (err) => {
+    if (err?.response?.data?.message) return err.response.data.message; /* message sent by our backend */
+    if (err?.code === "ECONNABORTED") return "The server is taking too long to respond. Please try again.";
+    if (err?.request) return "Could not reach the server. Please check your internet connection and try again.";
+    return `Something went wrong. Please try again, or call us on ${PHONE_SHOW}.`;
+};
 
 const getExt = (name = "") => name.split(".").pop().toLowerCase();
 const fmtSize = (b) => (b < 1024 * 1024 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1024 / 1024).toFixed(1)} MB`);
@@ -105,9 +117,7 @@ const schema = Yup.object({
     fullName: Yup.string().trim().min(2, "Please enter at least 2 characters").required("Please tell us your name"),
     mobile: Yup.string()
         .required("Please enter your mobile number")
-        .test("valid-mobile", "Enter a valid 10-digit mobile number", (v) =>
-            /^(\+?91)?[6-9]\d{9}$/.test((v || "").replace(/[\s-]/g, ""))
-        ),
+        .test("valid-mobile", "Enter a valid 10-digit mobile number", (v) => /^(\+?91)?[6-9]\d{9}$/.test((v || "").replace(/[\s-]/g, ""))),
     email: Yup.string().trim().email("That email doesn't look right"),
     currentLocation: Yup.string().trim().max(60, "Keep it under 60 characters"),
     preferredLocation: Yup.string(),
@@ -136,10 +146,7 @@ const TextField = ({ label, icon, required, textarea, maxLength, sanitize, ...pr
     const onChange = sanitize ? (e) => helpers.setValue(sanitize(e.target.value)) : field.onChange;
 
     return (
-        <div
-            className={`cm-field ${textarea ? "cm-field--area" : ""} ${error ? "has-error" : ""} ${props.disabled ? "is-disabled" : ""
-                }`}
-        >
+        <div className={`cm-field ${textarea ? "cm-field--area" : ""} ${error ? "has-error" : ""} ${props.disabled ? "is-disabled" : ""}`}>
             <span className="cm-field__icon">{icon}</span>
             <Tag
                 {...field}
@@ -390,7 +397,7 @@ const CandidateFormModal = ({ open, onClose, onSubmit }) => {
             if (e.key === "Escape") closeRef.current && closeRef.current();
             if (e.key === "Tab" && dialogRef.current) {
                 const items = dialogRef.current.querySelectorAll(
-                    'a[href], button:not([disabled]), input:not([disabled]):not([tabindex="-1"]):not([hidden]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]'
+                    'a[href], button:not([disabled]), input:not([disabled]):not([tabindex="-1"]):not([hidden]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]',
                 );
                 if (!items.length) return;
                 const first = items[0];
@@ -446,9 +453,7 @@ const CandidateFormModal = ({ open, onClose, onSubmit }) => {
             requestAnimationFrame(() => {
                 const bad =
                     dialogRef.current &&
-                    dialogRef.current.querySelector(
-                        '[aria-invalid="true"], .cm-group.has-error button, .cm-consent.has-error input'
-                    );
+                    dialogRef.current.querySelector('[aria-invalid="true"], .cm-group.has-error button, .cm-consent.has-error input');
                 if (bad) bad.focus();
             });
             return false;
@@ -497,15 +502,16 @@ const CandidateFormModal = ({ open, onClose, onSubmit }) => {
 
         try {
             if (onSubmit) {
+                /* optional override from the parent */
                 await onSubmit(fd, values);
             } else {
-                /* TODO: replace with the real API call, e.g. axios.post("/api/candidate", fd) */
-                await new Promise((r) => setTimeout(r, 1200));
+                /* do not set Content-Type by hand, the browser adds it with the file boundary */
+                await axios.post(`${API_URL}/candidate`, fd, { timeout: 60000 });
             }
             setDoneName(values.fullName.trim().split(" ")[0]);
             setDone(true);
         } catch (err) {
-            setSubmitError(err?.message || `Something went wrong. Please try again, or call us on ${PHONE_SHOW}.`);
+            setSubmitError(getErrorMessage(err));
         } finally {
             setSubmitting(false);
         }
@@ -579,8 +585,8 @@ const CandidateFormModal = ({ open, onClose, onSubmit }) => {
                             </svg>
                             <h2 id="cm-title">You&apos;re registered{doneName ? `, ${doneName}` : ""}.</h2>
                             <p>
-                                Thank you for sharing your details. When a suitable opening comes up at one of our hospital
-                                partners, we will call you.
+                                Thank you for sharing your details. When a suitable opening comes up at one of our hospital partners, we
+                                will call you.
                             </p>
                             <div className="cm__doneBox">
                                 <FaPhoneAlt /> Questions? Call <a href={`tel:${PHONE_TEL}`}>{PHONE_SHOW}</a>
@@ -616,7 +622,13 @@ const CandidateFormModal = ({ open, onClose, onSubmit }) => {
                                             {step === 0 && (
                                                 <>
                                                     <div className="cm__two">
-                                                        <TextField name="fullName" label="Full Name" icon={<FaUser />} required autoComplete="name" />
+                                                        <TextField
+                                                            name="fullName"
+                                                            label="Full Name"
+                                                            icon={<FaUser />}
+                                                            required
+                                                            autoComplete="name"
+                                                        />
                                                         <TextField
                                                             name="mobile"
                                                             type="tel"
@@ -629,8 +641,19 @@ const CandidateFormModal = ({ open, onClose, onSubmit }) => {
                                                             sanitize={(v) => v.replace(/[^\d+\s-]/g, "")}
                                                         />
                                                     </div>
-                                                    <TextField name="email" type="email" label="Email Address" icon={<FaEnvelope />} autoComplete="email" />
-                                                    <TextField name="currentLocation" label="Current Location (city)" icon={<FaMapMarkerAlt />} autoComplete="address-level2" />
+                                                    <TextField
+                                                        name="email"
+                                                        type="email"
+                                                        label="Email Address"
+                                                        icon={<FaEnvelope />}
+                                                        autoComplete="email"
+                                                    />
+                                                    <TextField
+                                                        name="currentLocation"
+                                                        label="Current Location (city)"
+                                                        icon={<FaMapMarkerAlt />}
+                                                        autoComplete="address-level2"
+                                                    />
                                                     <LocationChips />
                                                 </>
                                             )}
@@ -646,9 +669,14 @@ const CandidateFormModal = ({ open, onClose, onSubmit }) => {
                                                                 const on = e.target.checked;
                                                                 f.setFieldValue("fresher", on);
                                                                 if (on) {
-                                                                    ["employer", "designation", "expYears", "expMonths", "expectedSalary", "noticePeriod"].forEach((k) =>
-                                                                        f.setFieldValue(k, "", false)
-                                                                    );
+                                                                    [
+                                                                        "employer",
+                                                                        "designation",
+                                                                        "expYears",
+                                                                        "expMonths",
+                                                                        "expectedSalary",
+                                                                        "noticePeriod",
+                                                                    ].forEach((k) => f.setFieldValue(k, "", false));
                                                                 }
                                                             }}
                                                         />
@@ -662,8 +690,18 @@ const CandidateFormModal = ({ open, onClose, onSubmit }) => {
                                                     </label>
 
                                                     <div className="cm__two">
-                                                        <TextField name="employer" label="Current / Last Employer" icon={<FaBuilding />} disabled={f.values.fresher} />
-                                                        <TextField name="designation" label="Designation" icon={<FaBriefcase />} disabled={f.values.fresher} />
+                                                        <TextField
+                                                            name="employer"
+                                                            label="Current / Last Employer"
+                                                            icon={<FaBuilding />}
+                                                            disabled={f.values.fresher}
+                                                        />
+                                                        <TextField
+                                                            name="designation"
+                                                            label="Designation"
+                                                            icon={<FaBriefcase />}
+                                                            disabled={f.values.fresher}
+                                                        />
                                                     </div>
 
                                                     <div className="cm__two cm__two--keep">
@@ -688,8 +726,19 @@ const CandidateFormModal = ({ open, onClose, onSubmit }) => {
                                                     </div>
 
                                                     <div className="cm__two">
-                                                        <TextField name="expectedSalary" label="Expected Salary (per month)" icon={<FaRupeeSign />} disabled={f.values.fresher} />
-                                                        <SelectField name="noticePeriod" label="Notice Period" icon={<FaClock />} options={NOTICE} disabled={f.values.fresher} />
+                                                        <TextField
+                                                            name="expectedSalary"
+                                                            label="Expected Salary (per month)"
+                                                            icon={<FaRupeeSign />}
+                                                            disabled={f.values.fresher}
+                                                        />
+                                                        <SelectField
+                                                            name="noticePeriod"
+                                                            label="Notice Period"
+                                                            icon={<FaClock />}
+                                                            options={NOTICE}
+                                                            disabled={f.values.fresher}
+                                                        />
                                                     </div>
                                                 </>
                                             )}
@@ -698,7 +747,13 @@ const CandidateFormModal = ({ open, onClose, onSubmit }) => {
                                             {step === 2 && (
                                                 <>
                                                     <RoleTiles />
-                                                    <TextField name="skills" label="Key skills (optional)" icon={<FaStethoscope />} textarea maxLength={300} />
+                                                    <TextField
+                                                        name="skills"
+                                                        label="Key skills (optional)"
+                                                        icon={<FaStethoscope />}
+                                                        textarea
+                                                        maxLength={300}
+                                                    />
                                                     <ResumeDrop />
                                                     <Consent />
 
@@ -729,7 +784,12 @@ const CandidateFormModal = ({ open, onClose, onSubmit }) => {
 
                                         <div className="cm__actions">
                                             {step > 0 && (
-                                                <button type="button" className="cm__btn cm__btn--ghost" onClick={back} disabled={f.isSubmitting}>
+                                                <button
+                                                    type="button"
+                                                    className="cm__btn cm__btn--ghost"
+                                                    onClick={back}
+                                                    disabled={f.isSubmitting}
+                                                >
                                                     <FaArrowLeft /> Back
                                                 </button>
                                             )}

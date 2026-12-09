@@ -1,27 +1,46 @@
-$ivory: #F5F1EA;
-$onyx: #1A1A1A;
-$gold: #C9A66B;
-$blush: #E8D5C4;
+$ink: #061634;
+$navy: #0b2a5b;
+$navy-deep: #071a3d;
+$gold: #c9a227;
+$gold-light: #e6c65a;
+$white: #ffffff;
+$wa: #25d366;
+$font-head: "Poppins", sans-serif;
+$ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-.js-backtotop {
+/* holds both buttons, stacked from the bottom right corner */
+.js-fab {
     position: fixed;
-    right: 28px;
-    bottom: 28px;
-    width: 48px;
-    height: 48px;
+    right: 24px;
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    z-index: 900; // below nav (1000) and the popup (2000), above content
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+/* ---------- shared round button ---------- */
+.js-btn {
+    position: relative;
+    width: 52px;
+    height: 52px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba($onyx, 0.85);
-    backdrop-filter: blur(6px);
-    border: none;
+    padding: 0;
+    border: 1px solid rgba($gold, 0.55);
     border-radius: 50%;
     cursor: pointer;
-    z-index: 90; // below nav (100), above content
-    transition: background 0.3s ease;
+    text-decoration: none;
+    background: rgba($ink, 0.92);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 12px 28px rgba($navy-deep, 0.4);
+    transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, transform 0.4s $ease;
 
     &:hover {
-        background: $onyx;
+        transform: translateY(-4px);
     }
 
     &__ring {
@@ -29,27 +48,23 @@ $blush: #E8D5C4;
         inset: 0;
         width: 100%;
         height: 100%;
-        animation: js-backtotop-spin 9s linear infinite;
+        pointer-events: none;
+        animation: js-btn-spin 9s linear infinite;
 
         circle {
             fill: none;
-            stroke: rgba($gold, 0.55);
+            stroke: rgba($gold-light, 0.6);
             stroke-width: 1;
             stroke-dasharray: 4 7;
         }
     }
 
     &__icon {
-        color: $gold;
-        font-size: 0.9rem;
-        transition: transform 0.3s ease, color 0.3s ease;
         position: relative;
         z-index: 1;
-    }
-
-    &:hover &__icon {
-        // transform: translateY(-4px);
-        color: $ivory;
+        font-size: 1rem;
+        color: $gold-light;
+        transition: color 0.3s ease, transform 0.4s $ease;
     }
 
     &:hover &__ring {
@@ -57,7 +72,80 @@ $blush: #E8D5C4;
     }
 }
 
-@keyframes js-backtotop-spin {
+/* back to top: turns gold on hover */
+.js-backtotop {
+    &:hover {
+        background: linear-gradient(135deg, $gold-light, $gold);
+        border-color: $gold-light;
+        box-shadow: 0 16px 32px rgba($gold, 0.5);
+    }
+
+    &:hover .js-btn__icon {
+        color: $navy-deep;
+        transform: translateY(-2px);
+    }
+
+    &:hover .js-btn__ring circle {
+        stroke: rgba($navy-deep, 0.55);
+    }
+}
+
+/* whatsapp: green icon, green on hover, label slides out to the left */
+.js-wa {
+    &__icon {
+        font-size: 1.4rem;
+        color: $wa;
+    }
+
+    &:hover {
+        background: $wa;
+        border-color: $wa;
+        box-shadow: 0 16px 32px rgba($wa, 0.45);
+    }
+
+    &:hover &__icon {
+        color: $white;
+        transform: scale(1.1) rotate(-6deg);
+    }
+
+    &:hover .js-btn__ring circle {
+        stroke: rgba($white, 0.7);
+    }
+
+    /* soft pulse so people notice it */
+    &__pulse {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        pointer-events: none;
+        animation: js-wa-pulse 2.6s ease-out infinite;
+    }
+
+    &__tip {
+        position: absolute;
+        right: calc(100% + 12px);
+        top: 50%;
+        padding: 9px 16px;
+        border-radius: 999px;
+        font: 600 13px $font-head;
+        white-space: nowrap;
+        color: $navy-deep;
+        background: linear-gradient(135deg, $gold-light, $gold);
+        box-shadow: 0 10px 22px rgba($navy-deep, 0.3);
+        opacity: 0;
+        transform: translate(10px, -50%);
+        pointer-events: none;
+        transition: opacity 0.3s ease, transform 0.4s $ease;
+    }
+
+    &:hover &__tip,
+    &:focus-visible &__tip {
+        opacity: 1;
+        transform: translate(0, -50%);
+    }
+}
+
+@keyframes js-btn-spin {
     from {
         transform: rotate(0deg);
     }
@@ -67,19 +155,50 @@ $blush: #E8D5C4;
     }
 }
 
-// Mobile — tighten the offset
+@keyframes js-wa-pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba($wa, 0.55);
+    }
+
+    70%,
+    100% {
+        box-shadow: 0 0 0 16px rgba($wa, 0);
+    }
+}
+
+// Mobile: tighter offset, smaller buttons, no hover label on touch screens
 @media (max-width: 600px) {
-    .js-backtotop {
-        right: 16px;
-        bottom: 16px;
-        width: 42px;
-        height: 42px;
+    .js-fab {
+        right: 14px;
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+        gap: 10px;
+    }
+
+    .js-btn {
+        width: 46px;
+        height: 46px;
+    }
+
+    .js-wa__icon {
+        font-size: 1.25rem;
+    }
+
+    .js-wa__tip {
+        display: none;
+    }
+}
+
+@media (hover: none) {
+    .js-wa__tip {
+        display: none;
     }
 }
 
 // Respect reduced motion
 @media (prefers-reduced-motion: reduce) {
-    .js-backtotop__ring {
+
+    .js-btn__ring,
+    .js-wa__pulse {
         animation: none;
     }
 }

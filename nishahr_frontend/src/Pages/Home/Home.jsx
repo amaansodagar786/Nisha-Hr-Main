@@ -1,6 +1,5 @@
 import React from 'react'
 import { useCandidateForm } from '../../context/CandidateFormContext'
-import Hero from './HeroSection/Hero'
 import HeroCombo from './NewHero/HeroCombo'
 import About from './AboutSection/About'
 import ServicesExpand from './ServicesSection/ServicesExpand'
@@ -13,7 +12,6 @@ const Home = () => {
 
   return (
     <>
-      {/* <Hero/>  */}
 
       <HeroCombo onRegisterClick={openForm} />
       <About />

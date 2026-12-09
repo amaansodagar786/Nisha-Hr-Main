@@ -1,0 +1,258 @@
+// Fracture Hero styles
+// MIT License. Troy Lorents / AutomateFlows.
+
+.fxh {
+    --fxh-bg: var(--color-background, #0a0a0a);
+    --fxh-fg: var(--color-foreground, #fafafa);
+    --fxh-muted: var(--color-muted-foreground, #a1a1a1);
+    --fxh-pri: var(--color-primary, #e5e5e5);
+    --fxh-pri-fg: var(--color-primary-foreground, #171717);
+    position: relative;
+    width: 100%;
+    color: var(--fxh-fg);
+    font-family: var(--fxh-font, inherit);
+
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+        outline: 2px solid var(--fxh-accent);
+        outline-offset: 3px;
+    }
+}
+
+.fxh-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    width: 100%;
+    overflow: hidden;
+    background: var(--fxh-bg);
+    perspective: 1100px;
+    perspective-origin: 50% 50%;
+}
+
+.fxh-grid {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.fxh-tile {
+    position: absolute;
+    overflow: hidden;
+    opacity: 0;
+    will-change: transform, opacity;
+    background: var(--fxh-bg);
+    backface-visibility: visible;
+}
+
+.fxh-art {
+    position: absolute;
+    background-color: var(--fxh-bg);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+
+.fxh-seam {
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--fxh-fg) 9%, transparent);
+    pointer-events: none;
+}
+
+.fxh-shade {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.fxh-ui {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    z-index: 2;
+    pointer-events: none;
+    will-change: transform, opacity;
+
+    a,
+    button {
+        pointer-events: auto;
+    }
+}
+
+.fxh-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 22px clamp(18px, 4vw, 48px);
+}
+
+.fxh-brand {
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    font-size: 13px;
+    text-transform: uppercase;
+    color: inherit;
+    text-decoration: none;
+}
+
+.fxh-nav {
+    display: flex;
+    gap: clamp(16px, 2.4vw, 32px);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    a {
+        color: var(--fxh-muted);
+        text-decoration: none;
+        font-size: 14px;
+        transition: color 0.2s;
+
+        &:hover {
+            color: var(--fxh-fg);
+        }
+    }
+}
+
+.fxh-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 clamp(18px, 5vw, 64px);
+    gap: 20px;
+}
+
+.fxh-eyebrow {
+    margin: 0;
+    font-size: 12px;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: var(--fxh-muted);
+}
+
+.fxh-title {
+    margin: 0;
+    font-size: clamp(40px, 8.2vw, 124px);
+    line-height: 0.94;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+    max-width: 14ch;
+    text-wrap: balance;
+}
+
+.fxh-sub {
+    margin: 0;
+    max-width: 52ch;
+    font-size: clamp(15px, 1.35vw, 19px);
+    line-height: 1.5;
+    color: var(--fxh-muted);
+    text-wrap: pretty;
+}
+
+.fxh-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 8px;
+}
+
+.fxh-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 22px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: transform 0.2s, background-color 0.2s, border-color 0.2s;
+
+    &:hover {
+        transform: translateY(-1px);
+    }
+}
+
+.fxh-btn-pri {
+    background: var(--fxh-pri);
+    color: var(--fxh-pri-fg);
+}
+
+.fxh-btn-sec {
+    color: var(--fxh-fg);
+    border-color: color-mix(in srgb, var(--fxh-fg) 24%, transparent);
+    background: color-mix(in srgb, var(--fxh-bg) 40%, transparent);
+    backdrop-filter: blur(6px);
+
+    &:hover {
+        border-color: color-mix(in srgb, var(--fxh-fg) 55%, transparent);
+    }
+}
+
+.fxh-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px clamp(18px, 4vw, 48px);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--fxh-muted);
+}
+
+.fxh-replay {
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    color: var(--fxh-muted);
+    background: none;
+    border: 1px solid color-mix(in srgb, var(--fxh-fg) 20%, transparent);
+    border-radius: 999px;
+    min-height: 36px;
+    padding: 0 14px;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+
+    &:hover {
+        color: var(--fxh-fg);
+        border-color: color-mix(in srgb, var(--fxh-fg) 50%, transparent);
+    }
+}
+
+@media (max-width: 760px) {
+    .fxh-nav {
+        display: none;
+    }
+
+    .fxh-foot {
+        font-size: 11px;
+        letter-spacing: 0.16em;
+    }
+
+    .fxh-actions {
+        width: 100%;
+    }
+
+    .fxh-btn {
+        flex: 1 1 140px;
+    }
+}

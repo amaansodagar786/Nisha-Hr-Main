@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useLayoutEffect, useRef, useCallback } from "react";
+import { useNavigate } from "react-router-dom";
 import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt, FaUserPlus, FaHandshake } from "react-icons/fa";
 import "./Navbar.scss";
 import logo from "../../assets/logo/logo.png";
@@ -22,15 +23,19 @@ const Navbar = ({ onRegisterClick }) => {
     const linkRefs = useRef({});
     const lastY = useRef(0);
 
-    /* ---------- smooth scroll to section ---------- */
+    const navigate = useNavigate();
+
+
     const goTo = useCallback((id) => {
         const el = document.getElementById(id);
         if (el) {
             const y = el.getBoundingClientRect().top + window.scrollY - 10;
             window.scrollTo({ top: y, behavior: "smooth" });
+        } else {
+            navigate("/");   // on the 404 page: just go to home
         }
         setMenuOpen(false);
-    }, []);
+    }, [navigate]);
 
     /* ---------- scroll: shrink + hide on scroll down, show on scroll up ---------- */
     useEffect(() => {
@@ -117,7 +122,7 @@ const Navbar = ({ onRegisterClick }) => {
                     </span>
                     <span className="nv-strip__tag">Right People. Right Opportunity. Right Growth.</span>
                     <div className="nv-strip__right">
-                        <a href="tel:+919876543210" className="nv-strip__item">
+                        <a href="tel:+918980007848" className="nv-strip__item">
                             <FaPhoneAlt /> +91 8980007848
                         </a>
                         <a href="mailto:info@nishahrsolutions.in" className="nv-strip__item">
