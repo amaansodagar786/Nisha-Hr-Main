@@ -194,7 +194,7 @@ $ease: cubic-bezier(0.22, 1, 0.36, 1);
     @include svc-head;
     @include svc-skyline;
 
-    padding-bottom: 60px;
+    padding-bottom: 0px;
 
     /* ================= MOBILE FIRST: accordion ================= */
     &__row {
@@ -257,7 +257,7 @@ $ease: cubic-bezier(0.22, 1, 0.36, 1);
             content: "";
             position: absolute;
             inset: 0;
-            background: linear-gradient(180deg, rgba($white, 0.93) 0%, rgba($white, 0.86) 100%);
+            background: linear-gradient(180deg, rgba($white, 0.50) 0%, rgba($white, 0.60) 100%);
         }
     }
 
@@ -469,7 +469,7 @@ $ease: cubic-bezier(0.22, 1, 0.36, 1);
 
     /* ================= DESKTOP: hover-expand cards ================= */
     @media (min-width: 992px) {
-        padding-bottom: 70px;
+        padding-bottom: 0px;
 
         &__row {
             flex-direction: row;

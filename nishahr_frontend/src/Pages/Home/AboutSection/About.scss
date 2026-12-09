@@ -100,66 +100,7 @@ $grain-dark: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg
         align-items: center;
     }
 
-    /* ================= ARCHES ================= */
-    &__art {
-        position: relative;
-        width: 100%;
-        max-width: 520px;
-        aspect-ratio: 1 / 1.2;
-        margin: 0 auto;
-    }
-
-    &__arch {
-        position: absolute;
-        overflow: visible;
-
-        img,
-        .ab__ph {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 999px 999px 26px 26px;
-        }
-
-        &--a {
-            top: 0;
-            left: 0;
-            width: 64%;
-            aspect-ratio: 3 / 4.1;
-
-            /* gold outline arch behind, slightly off, like a hand-placed frame */
-            &::before {
-                content: "";
-                position: absolute;
-                inset: 0;
-                transform: translate(-14px, 14px);
-                border: 2px solid rgba($gold, 0.8);
-                border-radius: 999px 999px 26px 26px;
-            }
-
-            img,
-            .ab__ph {
-                box-shadow: 0 30px 60px rgba($navy, 0.24);
-            }
-        }
-
-        &--b {
-            right: 0;
-            bottom: 0;
-            width: 52%;
-            aspect-ratio: 3 / 3.8;
-            animation: abBob 7s ease-in-out infinite;
-
-            img,
-            .ab__ph {
-                border: 6px solid $white;
-                box-shadow: 0 24px 50px rgba($navy, 0.3);
-            }
-        }
-    }
-
+    /* placeholder shown when an image file is missing */
     &__ph {
         display: flex;
         flex-direction: column;
@@ -184,13 +125,8 @@ $grain-dark: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg
     /* ---------- rotating seal ---------- */
     &__seal {
         position: absolute;
-        left: 50%;
-        top: 55%;
-        z-index: 3;
-        width: 25%;
-        min-width: 92px;
+        z-index: 5;
         aspect-ratio: 1;
-        margin: -12.5% 0 0 -12.5%;
         display: grid;
         place-items: center;
         filter: drop-shadow(0 12px 22px rgba($navy-deep, 0.35));
@@ -224,43 +160,281 @@ $grain-dark: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg
         }
     }
 
-    /* ---------- hand-drawn note ---------- */
-    &__note {
-        position: absolute;
-        left: 6%;
-        bottom: 3%;
-        z-index: 3;
-        display: flex;
-        align-items: flex-start;
-        gap: 4px;
-        transform: rotate(-5deg);
+    /* ================= PHOTO SLIDER (left side) ================= */
+    &__art {
+        position: relative;
+        width: 100%;
+        max-width: 520px;
+        margin: 0 auto;
 
-        span {
-            font: 700 1.25rem / 1 $font-script;
-            color: $gold-dark;
-            white-space: nowrap;
+        /* gold outline frame, offset behind */
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            transform: translate(16px, 16px);
+            border: 2px solid rgba($gold, 0.8);
+            border-radius: 30px;
+            pointer-events: none;
         }
 
-        svg {
-            width: 62px;
-            height: 40px;
-            margin-top: -6px;
-            fill: none;
-            stroke: $gold-dark;
-            stroke-width: 2;
-            stroke-linecap: round;
-            stroke-linejoin: round;
+        /* dotted gold pattern peeking out top-left */
+        &::after {
+            content: "";
+            position: absolute;
+            top: -28px;
+            left: -30px;
+            width: 120px;
+            height: 120px;
+            background-image: radial-gradient(rgba($gold, 0.6) 1.7px, transparent 1.9px);
+            background-size: 16px 16px;
+            pointer-events: none;
+        }
+    }
 
-            path {
-                stroke-dasharray: 1;
-                stroke-dashoffset: 1;
-                transition: stroke-dashoffset 1s ease 1s;
+    &__frame {
+        position: relative;
+        z-index: 1;
+        aspect-ratio: 1 / 1.06;
+        overflow: hidden;
+        border-radius: 28px;
+        background: linear-gradient(160deg, $navy-deep, $navy);
+        box-shadow: 0 30px 60px rgba($navy, 0.26);
+        touch-action: pan-y;
+
+        /* dark fades so the bars and the caption stay readable on any photo */
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            background: linear-gradient(180deg,
+                    rgba($ink, 0.38) 0%,
+                    transparent 22%,
+                    transparent 55%,
+                    rgba($ink, 0.72) 100%);
+        }
+    }
+
+    &__slide {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 1s ease;
+
+        img,
+        .ab__ph {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        &.is-active {
+            z-index: 1;
+            opacity: 1;
+
+            /* slow zoom while the photo is on screen */
+            img {
+                animation: abKen 7s ease-out both;
             }
         }
     }
 
-    &__art.is-in &__note svg path {
-        stroke-dashoffset: 0;
+    &__frame.is-paused &__slide.is-active img {
+        animation-play-state: paused;
+    }
+
+    /* ---------- story-style progress bars (click to jump) ---------- */
+    &__bars {
+        position: absolute;
+        top: 14px;
+        left: 20px;
+        right: 20px;
+        z-index: 4;
+        display: flex;
+        gap: 6px;
+    }
+
+    &__bar {
+        position: relative;
+        flex: 1;
+        height: 18px;
+        padding: 0;
+        border: 0;
+        background: none;
+        cursor: pointer;
+
+        &::before,
+        i {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 7px;
+            width: 100%;
+            height: 4px;
+            border-radius: 4px;
+        }
+
+        &::before {
+            background: rgba($white, 0.4);
+        }
+
+        i {
+            background: $gold-light;
+            transform: scaleX(0);
+            transform-origin: left;
+        }
+
+        &.is-done i {
+            transform: scaleX(1);
+        }
+
+        /* when this bar finishes filling, the next photo shows (see onAnimationEnd) */
+        &.is-active i {
+            animation: abFill 5s linear forwards;
+        }
+
+        &:focus-visible {
+            outline: 2px solid $gold-light;
+            outline-offset: 2px;
+        }
+    }
+
+    &__frame.is-paused &__bar.is-active i {
+        animation-play-state: paused;
+    }
+
+    /* ---------- caption ---------- */
+    &__cap {
+        position: absolute;
+        left: 22px;
+        right: 118px;
+        bottom: 20px;
+        z-index: 4;
+        color: $white;
+        animation: abCap 0.7s $ease both;
+
+        small {
+            display: block;
+            margin-bottom: 4px;
+            font: 600 11.5px $font-head;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: $gold-light;
+        }
+
+        strong {
+            display: block;
+            font: 700 clamp(1.4rem, 2.4vw, 1.85rem) / 1.15 $font-script;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+        }
+    }
+
+    /* ---------- prev / next ---------- */
+    &__nav {
+        position: absolute;
+        right: 18px;
+        bottom: 18px;
+        z-index: 4;
+        display: flex;
+        gap: 8px;
+
+        button {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            font-size: 13px;
+            color: $white;
+            border: 1px solid rgba($white, 0.55);
+            background: rgba($white, 0.16);
+            -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
+            transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.4s $ease;
+
+            &:hover {
+                color: $navy-deep;
+                border-color: $gold;
+                background: linear-gradient(135deg, $gold-light, $gold);
+                transform: translateY(-2px);
+            }
+
+            &:focus-visible {
+                outline: 2px solid $gold-light;
+                outline-offset: 2px;
+            }
+        }
+    }
+
+    /* seal overlaps the left edge of the frame */
+    &__seal {
+        left: -34px;
+        top: 50%;
+        width: 22%;
+        min-width: 90px;
+        margin-top: -11%;
+    }
+
+    @media (max-width: 991px) {
+        &__art {
+            max-width: 480px;
+        }
+    }
+
+    @media (max-width: 767px) {
+        &__art {
+            max-width: 350px;
+
+            &::before {
+                transform: translate(10px, 10px);
+                border-radius: 24px;
+            }
+
+            &::after {
+                display: none;
+            }
+        }
+
+        &__frame {
+            aspect-ratio: 1 / 1.1;
+            border-radius: 24px;
+        }
+
+        &__bars {
+            top: 12px;
+            left: 16px;
+            right: 16px;
+        }
+
+        &__cap {
+            left: 16px;
+            right: 100px;
+            bottom: 16px;
+        }
+
+        &__nav {
+            right: 14px;
+            bottom: 14px;
+
+            button {
+                width: 36px;
+                height: 36px;
+            }
+        }
+
+        &__seal {
+            left: -12px;
+            min-width: 74px;
+
+            strong {
+                font-size: 1.2rem;
+            }
+        }
     }
 
     /* ================= LETTER ================= */
@@ -583,7 +757,7 @@ $grain-dark: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg
         }
     }
 
-    /* ================= RESPONSIVE ================= */
+    /* ================= RESPONSIVE (letter, stats, band) ================= */
     @media (max-width: 1199px) {
         &__grid {
             gap: 56px;
@@ -599,17 +773,13 @@ $grain-dark: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg
         }
     }
 
-    /* tablet: arches first, letter below */
+    /* tablet: photos first, letter below */
     @media (max-width: 991px) {
         padding: 90px 0 80px;
 
         &__grid {
             grid-template-columns: minmax(0, 1fr);
             gap: 70px;
-        }
-
-        &__art {
-            max-width: 480px;
         }
 
         &__letter {
@@ -638,43 +808,6 @@ $grain-dark: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg
 
         &__grid {
             gap: 56px;
-        }
-
-        &__art {
-            max-width: 340px;
-            aspect-ratio: 1 / 1.22;
-            padding: 0;
-        }
-
-        &__arch--a::before {
-            transform: translate(-9px, 9px);
-        }
-
-        &__arch--b img,
-        &__arch--b .ab__ph {
-            border-width: 4px;
-        }
-
-        &__seal {
-            min-width: 78px;
-
-            strong {
-                font-size: 1.25rem;
-            }
-        }
-
-        &__note {
-            left: 0;
-            bottom: -2%;
-
-            span {
-                font-size: 1.05rem;
-            }
-
-            svg {
-                width: 46px;
-                height: 30px;
-            }
         }
 
         &__letter {
@@ -775,18 +908,6 @@ $grain-dark: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg
     }
 }
 
-@keyframes abBob {
-
-    0%,
-    100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-10px);
-    }
-}
-
 @keyframes abMarquee {
     to {
         transform: translateX(-50%);
@@ -802,6 +923,38 @@ $grain-dark: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg
 
     100% {
         left: 160%;
+    }
+}
+
+@keyframes abKen {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.08);
+    }
+}
+
+@keyframes abFill {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}
+
+@keyframes abCap {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
     }
 }
 
@@ -826,5 +979,17 @@ $grain-dark: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg
 
     .ab__track {
         animation: none !important;
+    }
+}
+
+/* reduced motion: no autoplay, no zoom (use the bars / arrows to change photo) */
+@media (prefers-reduced-motion: reduce) {
+    .ab__slide.is-active img {
+        animation: none !important;
+    }
+
+    .ab__bar.is-active i {
+        animation: none !important;
+        transform: scaleX(1);
     }
 }

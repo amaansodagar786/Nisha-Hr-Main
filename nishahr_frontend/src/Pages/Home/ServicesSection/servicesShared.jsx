@@ -12,12 +12,11 @@ import {
     FaUserTie,
 } from "react-icons/fa";
 
-/* ------------------------------------------------------------------ */
-/* skyline image (optional): put services-skyline.png in               */
-/* src/assets/services/ . If it is missing nothing breaks.  (Vite)     */
-/* ------------------------------------------------------------------ */
-const imgs = import.meta.glob("../assets/services/*.{png,jpg,jpeg,webp}", { eager: true, import: "default" });
-export const SKYLINE_IMG = Object.entries(imgs).find(([p]) => p.includes("services-skyline"))?.[1];
+import recruitment from "../../../assets/services/recruitment.png";
+import hrconsultancy from "../../../assets/services/hrconsultancy.png";
+import outsourcing from "../../../assets/services/hrconsultancy.png"; // ← point to outsourcing.png
+import training from "../../../assets/services/hrconsultancy.png";    // ← point to training.png
+import manpower from "../../../assets/services/hrconsultancy.png";    // ← point to manpower.png
 
 /* ------------------------------------------------------------------ */
 /* CONTENT - dummy, replace with client's real info later              */
@@ -28,6 +27,7 @@ export const SERVICES = [
         icon: <FaSearch />,
         title: "Recruitment",
         sub: "Permanent & Contract",
+        img: recruitment,
         text: "We find, screen and place the right people for your open roles, whether you need a permanent hire or a contract resource.",
         points: [
             "Targeted candidate sourcing",
@@ -42,6 +42,7 @@ export const SERVICES = [
         icon: <FaUsersCog />,
         title: "HR Consultancy",
         sub: "Policies & Processes",
+        img: hrconsultancy,
         text: "We help you set up clear HR policies, processes and structures so your team runs smoothly and stays compliant.",
         points: [
             "HR policy & handbook design",
@@ -56,6 +57,7 @@ export const SERVICES = [
         icon: <FaHandshake />,
         title: "HR Outsourcing",
         sub: "End-to-End Support",
+        img: outsourcing,
         text: "Hand over the day-to-day HR work to us, from onboarding to payroll support, and stay focused on your core business.",
         points: [
             "Onboarding & exit formalities",
@@ -70,6 +72,7 @@ export const SERVICES = [
         icon: <FaChalkboardTeacher />,
         title: "Training & Development",
         sub: "Skills & Safety",
+        img: training,
         text: "Practical training programs that build skills, confidence and safe working habits across your team.",
         points: [
             "Skill development programs",
@@ -84,6 +87,7 @@ export const SERVICES = [
         icon: <FaUsers />,
         title: "Manpower Solutions",
         sub: "Staffing at Scale",
+        img: manpower,
         text: "Need many people quickly? We supply trained contract and temporary staff, with replacement support if needed.",
         points: [
             "Bulk and urgent hiring",

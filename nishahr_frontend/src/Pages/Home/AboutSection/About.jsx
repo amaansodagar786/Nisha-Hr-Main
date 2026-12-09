@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
   FaArrowRight,
+  FaChevronLeft,
+  FaChevronRight,
   FaUserCheck,
   FaHandshake,
   FaUsers,
@@ -12,17 +14,14 @@ import {
 } from "react-icons/fa";
 import "./About.scss";
 
+import about1 from "../../../assets/about/about1.png";
+import about2 from "../../../assets/about/about2.png";
+import about3 from "../../../assets/about/about3.png";
+
 /* ------------------------------------------------------------------ */
-/* IMAGES (optional) - put these 2 files in src/assets/about/          */
-/*   about-founder.png / .jpg / .webp   (tall arch, the founder)        */
-/*   about-team.png    / .jpg / .webp   (smaller arch, the team)        */
-/* If a file is missing a placeholder is shown, build never breaks.    */
-/* (Vite only)                                                          */
+/* IMAGES — using the three images imported above                      */
 /* ------------------------------------------------------------------ */
-const imgs = import.meta.glob("../assets/about/*.{png,jpg,jpeg,webp}", { eager: true, import: "default" });
-const findImg = (name) => Object.entries(imgs).find(([p]) => p.includes(name))?.[1];
-const FOUNDER_IMG = findImg("about-founder");
-const TEAM_IMG = findImg("about-team");
+const SLIDE_SRCS = [about1, about2, about3];
 
 /* ------------------------------------------------------------------ */
 /* CONTENT - all dummy, replace with client's real words later          */
@@ -40,6 +39,13 @@ const CONTENT = {
   sealText: "YEARS OF EXPERIENCE • HR & RECRUITMENT • VADODARA • ",
   years: "10+",
   note: "our team, Vadodara",
+  /* one entry per photo, in the same order as about1, about2, about3 */
+  slides: [
+    { tag: "Our team", caption: "The people behind every placement" },
+    { tag: "Our founder", caption: "Nisha Shah, Founder & Director" },
+    { tag: "Our work", caption: "Matching the right people with hospitals" },
+    { tag: "Our promise", caption: "Every hire handled with care" },
+  ],
   stats: [
     { icon: <FaUserCheck />, end: 500, suffix: "+", label: "Successful placements" },
     { icon: <FaHandshake />, end: 50, suffix: "+", label: "Client partners" },
@@ -92,16 +98,99 @@ const Counter = ({ end, suffix = "" }) => {
   );
 };
 
-/* image inside an arch, or a placeholder when the file is missing */
-const ArchImage = ({ src, alt, hint }) =>
-  src ? (
-    <img src={src} alt={alt} />
-  ) : (
-    <div className="ab__ph">
-      <FaUsers />
-      <span>{hint}</span>
+/* ------------------------------------------------------------------ */
+/* PHOTO SLIDER                                                        */
+/* ------------------------------------------------------------------ */
+const SLIDES = SLIDE_SRCS.map((src, idx) => ({
+  src,
+  tag: CONTENT.slides[idx % CONTENT.slides.length].tag,
+  caption: CONTENT.slides[idx % CONTENT.slides.length].caption,
+}));
+
+const pad = (n) => String(n).padStart(2, "0");
+
+const Slider = () => {
+  const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const touchX = useRef(null);
+  const n = SLIDES.length;
+  const cur = SLIDES[i];
+
+  const go = (to) => setI(((to % n) + n) % n);
+
+  const onTouchEnd = (e) => {
+    if (touchX.current === null) return;
+    const dx = e.changedTouches[0].clientX - touchX.current;
+    touchX.current = null;
+    if (Math.abs(dx) > 45) go(dx < 0 ? i + 1 : i - 1);
+  };
+
+  return (
+    <div
+      className={`ab__frame ${paused ? "is-paused" : ""}`}
+      role="group"
+      aria-roledescription="carousel"
+      aria-label="Photos of the Nisha HR Solutions team"
+      onPointerEnter={(e) => e.pointerType === "mouse" && setPaused(true)}
+      onPointerLeave={(e) => e.pointerType === "mouse" && setPaused(false)}
+      onFocus={(e) => e.target.matches(":focus-visible") && setPaused(true)}
+      onBlur={() => setPaused(false)}
+      onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
+      onTouchEnd={onTouchEnd}
+    >
+      {SLIDES.map((s, idx) => (
+        <div key={idx} className={`ab__slide ${idx === i ? "is-active" : ""}`} aria-hidden={idx !== i}>
+          {s.src ? (
+            <img src={s.src} alt={s.caption} draggable="false" />
+          ) : (
+            <div className="ab__ph">
+              <FaUsers />
+              <span>{`Add about-slide-${idx + 1} image`}</span>
+            </div>
+          )}
+        </div>
+      ))}
+
+      {/* progress bars (click one to jump to that photo) */}
+      {n > 1 && (
+        <div className="ab__bars">
+          {SLIDES.map((s, idx) => (
+            <button
+              type="button"
+              key={idx}
+              className={`ab__bar ${idx < i ? "is-done" : ""} ${idx === i ? "is-active" : ""}`}
+              onClick={() => go(idx)}
+              aria-label={`Show photo ${idx + 1} of ${n}`}
+              aria-current={idx === i}
+            >
+              <i onAnimationEnd={idx === i ? () => setI((v) => (v + 1) % n) : undefined} />
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* caption (key makes it animate in again on every photo) */}
+      <div className="ab__cap" key={i} aria-live="polite">
+        <small>
+          {pad(i + 1)} / {pad(n)} &middot; {cur.tag}
+        </small>
+        <strong>{cur.caption}</strong>
+      </div>
+
+      {/* arrows */}
+      {n > 1 && (
+        <div className="ab__nav">
+          <button type="button" onClick={() => go(i - 1)} aria-label="Previous photo">
+            <FaChevronLeft />
+          </button>
+          <button type="button" onClick={() => go(i + 1)} aria-label="Next photo">
+            <FaChevronRight />
+          </button>
+        </div>
+      )}
     </div>
   );
+};
 
 /* ------------------------------------------------------------------ */
 const About = () => {
@@ -136,17 +225,11 @@ const About = () => {
       <span className="ab__blob ab__blob--b" aria-hidden="true" />
 
       <div className="ab__wrap">
-        {/* ================= TOP: arches + letter ================= */}
+        {/* ================= TOP: photos + letter ================= */}
         <div className="ab__grid">
-          {/* ---------- LEFT: two arched windows + seal ---------- */}
+          {/* ---------- LEFT: photo slider + seal ---------- */}
           <div className="ab__art ab-reveal">
-            <div className="ab__arch ab__arch--a">
-              <ArchImage src={FOUNDER_IMG} alt="Nisha Shah, founder of Nisha HR Solutions" hint="Add about-founder image" />
-            </div>
-
-            <div className="ab__arch ab__arch--b">
-              <ArchImage src={TEAM_IMG} alt="The Nisha HR Solutions team" hint="Add about-team image" />
-            </div>
+            <Slider />
 
             {/* rotating seal */}
             <div className="ab__seal" aria-hidden="true">
@@ -163,15 +246,6 @@ const About = () => {
                 </text>
               </svg>
               <strong>{CONTENT.years}</strong>
-            </div>
-
-            {/* hand-drawn note + arrow */}
-            <div className="ab__note" aria-hidden="true">
-              <span>{CONTENT.note}</span>
-              <svg viewBox="0 0 80 50">
-                <path pathLength="1" d="M6 8 C 30 4, 58 12, 66 40" />
-                <path pathLength="1" d="M54 36 L 66 41 L 70 28" />
-              </svg>
             </div>
           </div>
 

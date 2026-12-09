@@ -1,21 +1,9 @@
 import React, { useEffect, useRef, useState } from "react";
 import { FaCheckCircle, FaArrowRight, FaHospital, FaChevronDown } from "react-icons/fa";
-import { SERVICES, SKYLINE_IMG, goTo, useReveal } from "./servicesShared";
+import { SERVICES, goTo, useReveal } from "./servicesShared";
 import "./ServicesExpand.scss";
 
-/* ------------------------------------------------------------------ */
-/* Card background images (one per service)                            */
-/* Put these 5 files in  src/assets/services/  (png / jpg / jpeg / webp):
-/*   service-recruitment    service-consultancy    service-outsourcing */
-/*   service-training       service-manpower                           */
-/* If a file is missing, nothing breaks: that card just shows a plain   */
-/* light background.                                                    */
-/* ------------------------------------------------------------------ */
-const cardImgs = import.meta.glob("../assets/services/service-*.{png,jpg,jpeg,webp}", {
-    eager: true,
-    import: "default",
-});
-const getBg = (id) => Object.entries(cardImgs).find(([p]) => p.includes(`service-${id}`))?.[1];
+import SKYLINE_IMG from "../../../assets/hero/hero-skyline-desktop.png";
 
 /* Option 2: hover-expand cards (desktop) / accordion (mobile) */
 const ServicesExpand = () => {
@@ -55,7 +43,7 @@ const ServicesExpand = () => {
                 <div className="sx__row sv-reveal" style={{ "--d": "0.1s" }}>
                     {SERVICES.map((s, i) => {
                         const open = active === i;
-                        const bg = getBg(s.id);
+                        const bg = s.img;
                         return (
                             <article
                                 key={s.id}
