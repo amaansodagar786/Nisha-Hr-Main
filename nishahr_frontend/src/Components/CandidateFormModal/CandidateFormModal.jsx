@@ -33,6 +33,8 @@ import {
 import { RiHeartPulseFill } from "react-icons/ri";
 import "./CandidateFormModal.scss";
 
+import logo from "../../assets/logo/footer-logo.png"
+
 /* ------------------------------------------------------------------ */
 /* CONFIG                                                              */
 /* ------------------------------------------------------------------ */
@@ -527,13 +529,7 @@ const CandidateFormModal = ({ open, onClose, onSubmit }) => {
                 {/* ================= SIDE (desktop) ================= */}
                 <aside className="cm__side">
                     <div className="cm__logo">
-                        <span className="cm__logoMark">
-                            <RiHeartPulseFill />
-                        </span>
-                        <span className="cm__logoText">
-                            <strong>NISHA</strong>
-                            <small>HR Solutions</small>
-                        </span>
+                        <img src={logo} alt="Nisha HR Solutions" className="cm__logoImg" />
                     </div>
 
                     <p className="cm__script">Right People. Right Opportunity. Right Growth.</p>

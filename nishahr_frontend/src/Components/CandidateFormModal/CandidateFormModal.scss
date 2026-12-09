@@ -116,34 +116,19 @@ $grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' wid
         gap: 12px;
     }
 
-    &__logoMark {
-        width: 44px;
-        height: 44px;
-        border-radius: 50%;
-        display: grid;
-        place-items: center;
-        font-size: 24px;
-        color: $navy-deep;
-        background: linear-gradient(135deg, $gold-light, $gold);
-        box-shadow: 0 6px 16px rgba($gold, 0.4);
+    &__logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
     }
 
-    &__logoText {
-        display: flex;
-        flex-direction: column;
-        line-height: 1.05;
-
-        strong {
-            font: 700 20px $font-head;
-            letter-spacing: 0.05em;
-        }
-
-        small {
-            margin-top: 2px;
-            font: 600 11.5px $font-head;
-            letter-spacing: 0.08em;
-            color: $gold-light;
-        }
+    &__logoImg {
+        max-width: 180px;
+        width: auto;
+        height: auto;
+        max-height: 64px;
+        object-fit: contain;
+        display: block;
     }
 
     &__script {
