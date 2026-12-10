@@ -34,7 +34,7 @@ const CONTENT = {
   p2: "Today we help hospitals, clinics and growing organisations in Vadodara and across Gujarat find, screen and hire people who are ready to care. And we stay in touch long after the joining date.",
   quote: "We don't just fill vacancies. We build workforces.",
   p3: "If you are hiring, or looking for your next role, I would love to hear from you.",
-  sign: "Nisha Shah",
+  sign: "Shreyansh Bhatt",
   signRole: "Founder & Director, Nisha HR Solutions",
   sealText: "YEARS OF EXPERIENCE • HR & RECRUITMENT • VADODARA • ",
   years: "10+",
@@ -42,7 +42,7 @@ const CONTENT = {
   /* one entry per photo, in the same order as about1, about2, about3 */
   slides: [
     { tag: "Our team", caption: "The people behind every placement" },
-    { tag: "Our founder", caption: "Nisha Shah, Founder & Director" },
+    { tag: "Our founder", caption: "Shreyansh Bhatt , Founder & Director" },
     { tag: "Our work", caption: "Matching the right people with hospitals" },
     { tag: "Our promise", caption: "Every hire handled with care" },
   ],
