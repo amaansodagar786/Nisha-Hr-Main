@@ -14,9 +14,9 @@ import {
 
 import recruitment from "../../../assets/services/recruitment.png";
 import hrconsultancy from "../../../assets/services/hrconsultancy.png";
-import outsourcing from "../../../assets/services/hrconsultancy.png"; // ← point to outsourcing.png
-import training from "../../../assets/services/hrconsultancy.png";    // ← point to training.png
-import manpower from "../../../assets/services/hrconsultancy.png";    // ← point to manpower.png
+import outsourcing from "../../../assets/services/outsourcing.png"; // ← point to outsourcing.png
+import training from "../../../assets/services/training.png";    // ← point to training.png
+import manpower from "../../../assets/services/manpower.png";    // ← point to manpower.png
 
 /* ------------------------------------------------------------------ */
 /* CONTENT - dummy, replace with client's real info later              */

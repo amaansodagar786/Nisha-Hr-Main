@@ -118,15 +118,15 @@ const Navbar = ({ onRegisterClick }) => {
             <div className={`nv-strip ${scrolled ? "nv-strip--gone" : ""}`}>
                 <div className="nv-strip__inner">
                     <span className="nv-strip__item nv-strip__loc">
-                        <FaMapMarkerAlt /> Vadodara, Gujarat
+                        <FaMapMarkerAlt /> Ahmedabad, Gujarat
                     </span>
                     <span className="nv-strip__tag">Right People. Right Opportunity. Right Growth.</span>
                     <div className="nv-strip__right">
                         <a href="tel:+918980007848" className="nv-strip__item">
                             <FaPhoneAlt /> +91 8980007848
                         </a>
-                        <a href="mailto:info@nishahrsolutions.in" className="nv-strip__item">
-                            <FaEnvelope /> info@nishahrsolutions.in
+                        <a href="mailto:nishaenterprise1991@gmail.com" className="nv-strip__item">
+                            <FaEnvelope /> nishaenterprise1991@gmail.com
                         </a>
                     </div>
                 </div>

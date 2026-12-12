@@ -16,6 +16,10 @@ import {
     FaPaperPlane,
     FaArrowRight,
     FaUserPlus,
+    FaLinkedinIn,
+    FaFacebookF,
+    FaInstagram,
+    FaWhatsapp,
 } from "react-icons/fa";
 import "./Contact.scss";
 
@@ -36,12 +40,21 @@ const getErrorMessage = (err) => {
 /* CONTACT INFO                                                        */
 /* ------------------------------------------------------------------ */
 const INFO = {
-    address: "314, K P Land Mark, Vasna Bhayali Road, Vadodara",
+    address: "A 21, Gokuldham Society, Kathwada Road, Nava Naroda, Ahmedabad - 382330",
+    email: "nishaenterprise1991@gmail.com",
     phoneShow: "+91 89800 07848",
     phoneTel: "+918980007848",
     timing: "Mon – Sat, 9:30 AM – 6:00 PM",
 };
 const MAP_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(INFO.address)}`;
+
+/* social links: replace with the client's real pages */
+const SOCIALS = [
+    { icon: <FaLinkedinIn />, label: "LinkedIn", href: "https://www.linkedin.com/" },
+    { icon: <FaFacebookF />, label: "Facebook", href: "https://www.facebook.com/" },
+    { icon: <FaInstagram />, label: "Instagram", href: "https://www.instagram.com/" },
+    { icon: <FaWhatsapp />, label: "WhatsApp", href: "https://wa.me/918980007848" },
+];
 
 /* open / closed badge (India time) */
 const getStatus = () => {
@@ -226,6 +239,20 @@ const Contact = ({ onRegisterClick }) => {
                             </li>
 
                             <li>
+                                <a className="ct__row" href={`mailto:${INFO.email}`}>
+                                    <span className="ct__rowIcon">
+                                        <FaEnvelope />
+                                    </span>
+                                    <span className="ct__rowBody">
+                                        <small>Email us</small>
+                                        <strong>{INFO.email}</strong>
+                                        <em>Tap to write</em>
+                                    </span>
+                                    <FaArrowRight className="ct__rowArrow" />
+                                </a>
+                            </li>
+
+                            <li>
                                 <div className="ct__row ct__row--static">
                                     <span className="ct__rowIcon">
                                         <FaClock />
@@ -241,14 +268,15 @@ const Contact = ({ onRegisterClick }) => {
                             </li>
                         </ul>
 
-                        <div className="ct__job">
+                        <div className="ct__social">
+                            <span>Follow us</span>
                             <div>
-                                <strong>Looking for a job?</strong>
-                                <span>Register once and we will match you with suitable openings.</span>
+                                {SOCIALS.map((s) => (
+                                    <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} title={s.label}>
+                                        {s.icon}
+                                    </a>
+                                ))}
                             </div>
-                            <button type="button" onClick={onRegisterClick}>
-                                <FaUserPlus /> Register as Candidate
-                            </button>
                         </div>
                     </aside>
 
@@ -305,6 +333,16 @@ const Contact = ({ onRegisterClick }) => {
                                 </Form>
                             )}
                         </Formik>
+
+                        <div className="ct__job">
+                            <div>
+                                <strong>Looking for a job?</strong>
+                                <span>Register once and we will match you with suitable openings.</span>
+                            </div>
+                            <button type="button" onClick={onRegisterClick}>
+                                <FaUserPlus /> Register as Candidate
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>

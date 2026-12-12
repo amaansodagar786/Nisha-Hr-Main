@@ -41,10 +41,11 @@ const CONTENT = {
   note: "our team, Vadodara",
   /* one entry per photo, in the same order as about1, about2, about3 */
   slides: [
-    { tag: "Our team", caption: "The people behind every placement" },
-    { tag: "Our founder", caption: "Shreyansh Bhatt , Founder & Director" },
-    { tag: "Our work", caption: "Matching the right people with hospitals" },
-    { tag: "Our promise", caption: "Every hire handled with care" },
+
+
+    { tag: "Healthcare Insights", caption: "Understanding the global healthcare landscape" },
+    { tag: "Global Healthcare Excellence", caption: "Inspired by the world's leading hospitals" },
+    { tag: "Healthcare Professionals", caption: "Empowering the people behind quality healthcare" },
   ],
   stats: [
     { icon: <FaUserCheck />, end: 500, suffix: "+", label: "Successful placements" },

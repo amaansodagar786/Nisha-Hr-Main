@@ -122,6 +122,8 @@ $ease: cubic-bezier(0.22, 1, 0.36, 1);
     &__info {
         position: relative;
         overflow: hidden;
+        display: flex;
+        flex-direction: column;
         padding: 52px 44px 44px;
         color: $white;
         background: linear-gradient(150deg, $navy-deep 0%, $navy 62%, #123a7a 100%);
@@ -177,7 +179,7 @@ $ease: cubic-bezier(0.22, 1, 0.36, 1);
 
     &__list {
         list-style: none;
-        margin: 0 0 34px;
+        margin: 0 0 30px;
         padding: 0;
         display: grid;
         gap: 6px;
@@ -291,33 +293,79 @@ $ease: cubic-bezier(0.22, 1, 0.36, 1);
         }
     }
 
-    /* job box */
+    /* ---------- social icons ---------- */
+    &__social {
+        margin-top: auto;
+        padding-top: 24px;
+        border-top: 1px solid rgba($gold, 0.3);
+
+        >span {
+            display: block;
+            margin-bottom: 14px;
+            font: 600 15px $font-head;
+            color: $gold-light;
+        }
+
+        >div {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        a {
+            width: 46px;
+            height: 46px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            font-size: 17px;
+            color: $gold-light;
+            text-decoration: none;
+            border: 1px solid rgba($gold, 0.5);
+            background: rgba($white, 0.06);
+            transition: transform 0.4s $ease, background 0.35s, color 0.35s, box-shadow 0.35s;
+
+            &:hover,
+            &:focus-visible {
+                color: $navy-deep;
+                background: linear-gradient(135deg, $gold-light, $gold);
+                box-shadow: 0 10px 22px rgba($gold, 0.4);
+                transform: translateY(-5px) rotate(-8deg);
+            }
+        }
+    }
+
+    /* ---------- job box (below the form) ---------- */
     &__job {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 18px;
+        margin-top: 26px;
         padding: 20px 22px;
         border-radius: 20px;
-        border: 1.5px dashed rgba($gold, 0.6);
-        background: rgba($white, 0.05);
-        transition: background 0.35s, border-color 0.35s;
+        border: 1.5px dashed rgba($gold, 0.7);
+        background: rgba($gold, 0.07);
+        transition: background 0.35s, border-color 0.35s, box-shadow 0.35s, transform 0.4s $ease;
 
         &:hover {
-            background: rgba($gold, 0.1);
-            border-color: $gold-light;
+            background: rgba($gold, 0.13);
+            border-color: $gold;
+            box-shadow: 0 14px 30px rgba($gold, 0.2);
+            transform: translateY(-3px);
         }
 
         strong {
             display: block;
             font: 600 16px $font-head;
+            color: $navy;
         }
 
         span {
             display: block;
             margin-top: 4px;
             font: 400 13px / 1.5 $font-body;
-            color: rgba($white, 0.75);
+            color: $muted;
         }
 
         button {
@@ -332,13 +380,14 @@ $ease: cubic-bezier(0.22, 1, 0.36, 1);
             font: 600 13.5px $font-head;
             white-space: nowrap;
             color: $gold-light;
-            background: transparent;
-            border: 1.5px solid $gold-light;
-            transition: background 0.35s, color 0.35s, transform 0.35s $ease;
+            background: $navy-deep;
+            border: 1.5px solid $navy-deep;
+            transition: background 0.35s, color 0.35s, border-color 0.35s, transform 0.35s $ease;
 
             &:hover {
                 color: $navy-deep;
                 background: linear-gradient(135deg, $gold-light, $gold);
+                border-color: $gold;
                 transform: translateY(-2px);
             }
         }

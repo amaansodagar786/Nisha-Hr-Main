@@ -411,6 +411,120 @@ $grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' wid
         }
     }
 
+    /* ---------- registered office + GSTIN strip ---------- */
+    &__reg {
+        display: flex;
+        align-items: stretch;
+        margin: 40px 0 8px;
+        border: 1px solid rgba($gold, 0.55);
+        border-radius: 20px;
+        background: linear-gradient(120deg, rgba($gold, 0.1), rgba($white, 0.03) 55%, rgba($gold, 0.08));
+    }
+
+    &__regItem {
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin: 0;
+        padding: 18px 22px;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font-family: $font-body;
+        text-align: left;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background 0.35s;
+
+        &:first-child {
+            flex: 1;
+            border-radius: 19px 0 0 19px;
+        }
+
+        /* shine sweep */
+        &::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -80%;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(100deg, transparent, rgba($gold-light, 0.18), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.8s $ease;
+            pointer-events: none;
+        }
+
+        &:hover,
+        &:focus-visible {
+            background: rgba($gold, 0.09);
+
+            &::after {
+                left: 140%;
+            }
+
+            .ft__cIcon {
+                color: $navy-deep;
+                background: linear-gradient(135deg, $gold-light, $gold);
+                transform: rotate(-8deg) scale(1.06);
+            }
+        }
+
+        &:focus-visible {
+            outline: 2px solid $gold-light;
+            outline-offset: -4px;
+        }
+
+        &--gst {
+            border-left: 1px solid rgba($gold, 0.4);
+            border-radius: 0 19px 19px 0;
+        }
+    }
+
+    &__regLabel,
+    &__regValue {
+        display: block;
+    }
+
+    &__regLabel {
+        margin-bottom: 3px;
+        font: 600 13px $font-head;
+        color: $gold-light;
+    }
+
+    &__regValue {
+        font: 400 14.5px / 1.6 $font-body;
+        color: rgba($white, 0.82);
+
+        &--gst {
+            font: 600 17px $font-head;
+            letter-spacing: 1.5px;
+            color: $white;
+        }
+    }
+
+    &__copy {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-width: 88px;
+        margin-left: 8px;
+        padding: 7px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba($gold, 0.5);
+        font: 500 12px $font-body;
+        color: $gold-light;
+        transition: background 0.3s, color 0.3s;
+
+        &.is-copied {
+            color: $navy-deep;
+            background: $gold-light;
+        }
+    }
+
     /* ---------- skyline ---------- */
     &__sky {
         position: relative;
@@ -480,6 +594,21 @@ $grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' wid
 
         &__main {
             padding-top: 130px;
+        }
+
+        &__reg {
+            flex-direction: column;
+        }
+
+        &__regItem:first-child {
+            border-radius: 19px 19px 0 0;
+        }
+
+        &__regItem--gst {
+            justify-content: flex-start;
+            border-left: 0;
+            border-top: 1px solid rgba($gold, 0.4);
+            border-radius: 0 0 19px 19px;
         }
 
         &__grid {
@@ -606,6 +735,29 @@ $grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' wid
             gap: 6px;
             padding-top: 18px;
             padding-bottom: calc(18px + 4px);
+        }
+
+        &__reg {
+            margin-top: 24px;
+        }
+
+        &__regItem {
+            flex-direction: column;
+            text-align: center;
+            padding: 20px 16px;
+        }
+
+        &__regItem--gst {
+            justify-content: center;
+        }
+
+        &__regValue--gst {
+            font-size: 16px;
+            letter-spacing: 1px;
+        }
+
+        &__copy {
+            margin-left: 0;
         }
 
         &__ring {

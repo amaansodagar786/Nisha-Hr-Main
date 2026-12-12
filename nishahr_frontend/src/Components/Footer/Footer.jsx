@@ -1,7 +1,8 @@
-import React from "react";
+import React, { useState } from "react";
 import {
     FaMapMarkerAlt,
     FaPhoneAlt,
+    FaEnvelope,
     FaClock,
     FaLinkedinIn,
     FaFacebookF,
@@ -10,6 +11,9 @@ import {
     FaHospital,
     FaUserPlus,
     FaAngleRight,
+    FaCertificate,
+    FaRegCopy,
+    FaCheck,
 } from "react-icons/fa";
 import BackToTop from "../BackToTop/BackToTop";
 import "./Footer.scss";
@@ -48,7 +52,9 @@ const SOCIALS = [
 ];
 
 const INFO = {
-    address: "314, K P Land Mark, Vasna Bhayali Road, Vadodara",
+    address: "A 21, Gokuldham Society, Kathwada Road, Nava Naroda, Ahmedabad - 382330",
+    gstin: "24AOWPB8457J1ZD",
+    email: "nishaenterprise1991@gmail.com",
     phoneShow: "+91 89800 07848",
     phoneTel: "+918980007848",
     timing: "Mon – Sat, 9:30 AM – 6:00 PM",
@@ -65,6 +71,7 @@ const goTo = (id) => {
 
 const Footer = ({ onRegisterClick }) => {
     const navigate = useNavigate();
+    const [copied, setCopied] = useState(false);
 
     /* scroll to the section; if it isn't on this page (like the 404), go to home */
     const go = (id) => {
@@ -74,6 +81,16 @@ const Footer = ({ onRegisterClick }) => {
     const jump = (e, id) => {
         e.preventDefault();
         go(id);
+    };
+
+    const copyGstin = async () => {
+        try {
+            await navigator.clipboard.writeText(INFO.gstin);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 1800);
+        } catch {
+            setCopied(false);
+        }
     };
 
     return (
@@ -164,19 +181,19 @@ const Footer = ({ onRegisterClick }) => {
                             <h4>Get In Touch</h4>
                             <ul className="ft__contact">
                                 <li>
-                                    <a href={MAP_URL} target="_blank" rel="noopener noreferrer">
-                                        <span className="ft__cIcon">
-                                            <FaMapMarkerAlt />
-                                        </span>
-                                        <span className="ft__cText">{INFO.address}</span>
-                                    </a>
-                                </li>
-                                <li>
                                     <a href={`tel:${INFO.phoneTel}`}>
                                         <span className="ft__cIcon">
                                             <FaPhoneAlt />
                                         </span>
                                         <span className="ft__cText ft__cText--strong">{INFO.phoneShow}</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href={`mailto:${INFO.email}`}>
+                                        <span className="ft__cIcon">
+                                            <FaEnvelope />
+                                        </span>
+                                        <span className="ft__cText">{INFO.email}</span>
                                     </a>
                                 </li>
                                 <li>
@@ -189,6 +206,33 @@ const Footer = ({ onRegisterClick }) => {
                                 </li>
                             </ul>
                         </div>
+                    </div>
+
+                    {/* registered office + GSTIN strip */}
+                    <div className="ft__reg">
+                        <a className="ft__regItem" href={MAP_URL} target="_blank" rel="noopener noreferrer">
+                            <span className="ft__cIcon">
+                                <FaMapMarkerAlt />
+                            </span>
+                            <span>
+                                <span className="ft__regLabel">Registered Office</span>
+                                <span className="ft__regValue">{INFO.address}</span>
+                            </span>
+                        </a>
+
+                        <button type="button" className="ft__regItem ft__regItem--gst" onClick={copyGstin} title="Copy GSTIN">
+                            <span className="ft__cIcon">
+                                <FaCertificate />
+                            </span>
+                            <span>
+                                <span className="ft__regLabel">GSTIN</span>
+                                <span className="ft__regValue ft__regValue--gst">{INFO.gstin}</span>
+                            </span>
+                            <span className={`ft__copy${copied ? " is-copied" : ""}`} aria-live="polite">
+                                {copied ? <FaCheck /> : <FaRegCopy />}
+                                {copied ? "Copied!" : "Copy"}
+                            </span>
+                        </button>
                     </div>
                 </div>
 
