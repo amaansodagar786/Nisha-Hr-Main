@@ -57,7 +57,7 @@ const INFO = {
     email: "nishaenterprise1991@gmail.com",
     phoneShow: "+91 89800 07848",
     phoneTel: "+918980007848",
-    timing: "Mon – Sat, 9:30 AM – 6:00 PM",
+    timing: "Mon - Sat, 9:30 AM - 6:00 PM",
 };
 const MAP_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(INFO.address)}`;
 
