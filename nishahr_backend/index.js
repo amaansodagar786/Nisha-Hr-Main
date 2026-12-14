@@ -18,8 +18,9 @@ app.use(helmet());
 app.use(cors({
     origin: [
         "http://localhost:5173",
-        "https://nishahrsolutions.in",          // change to the client's real domain
-        "https://nisha-hr-main.vercel.app"       // change to the client's real domain
+        "https://nishaent.in",         
+        "www.nishaent.in",         
+        "https://nisha-hr-main.vercel.app"      
     ],
     credentials: true
 }));
