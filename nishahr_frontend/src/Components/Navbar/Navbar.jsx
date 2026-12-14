@@ -125,8 +125,8 @@ const Navbar = ({ onRegisterClick }) => {
                         <a href="tel:+918980007848" className="nv-strip__item">
                             <FaPhoneAlt /> +91 8980007848
                         </a>
-                        <a href="mailto:nishaenterprise1991@gmail.com" className="nv-strip__item">
-                            <FaEnvelope /> nishaenterprise1991@gmail.com
+                        <a href="mailto:info@nishaent.in" className="nv-strip__item">
+                            <FaEnvelope />info@nishaent.in
                         </a>
                     </div>
                 </div>

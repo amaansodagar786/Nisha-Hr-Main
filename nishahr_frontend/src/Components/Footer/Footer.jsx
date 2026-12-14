@@ -56,7 +56,7 @@ const INFO = {
     corporate: "314, K P Land Mark, Vasna Bhayali Road, Vadodara",
     address: "A 21, Gokuldham Society, Kathwada Road, Nava Naroda, Ahmedabad - 382330",
     gstin: "24AOWPB8457J1ZD",
-    email: "nishaenterprise1991@gmail.com",
+    email: "info@nishaent.in",
     phoneShow: "+91 89800 07848",
     phoneTel: "+918980007848",
     timing: "Mon – Sat, 9:30 AM – 6:00 PM",
@@ -109,7 +109,7 @@ const Footer = ({ onRegisterClick }) => {
 
                     <div className="ft__ctaText">
                         <h2>Ready to Build Your Healthcare Team?</h2>
-                        <p>Tell us what you need and we will take it from there.</p>
+                        <p>Tell us what you need & we will take it from there.</p>
                     </div>
 
                     <div className="ft__ctaBtns">
@@ -137,7 +137,7 @@ const Footer = ({ onRegisterClick }) => {
 
                             <p className="ft__tagline">Right People. Right Opportunity. Right Growth.</p>
                             <p className="ft__about">
-                                A recruitment and HR consultancy in Vadodara, helping hospitals and organisations find, hire and
+                                A recruitment & HR consultancy in Vadodara, helping hospitals & organisations find, hire &
                                 keep the right people.
                             </p>
 

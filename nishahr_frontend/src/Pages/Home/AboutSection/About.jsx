@@ -41,11 +41,12 @@ const CONTENT = {
   note: "our team, Vadodara",
   /* one entry per photo, in the same order as about1, about2, about3 */
   slides: [
-
-
-    { tag: "Healthcare Insights", caption: "Understanding the global healthcare landscape" },
-    { tag: "Global Healthcare Excellence", caption: "Inspired by the world's leading hospitals" },
-    { tag: "Healthcare Professionals", caption: "Empowering the people behind quality healthcare" },
+    // about1: laptop with staff schedule and stethoscope
+    { tag: "Recruitment & Staffing", caption: "Matching the right people to every shift" },
+    // about2: hospital ward with beds
+    { tag: "Patient Care", caption: "Staff who help every ward run with care" },
+    // about3: duty roster board in a meeting room
+    { tag: "Workforce Planning", caption: "Clear rosters for well-organised teams" },
   ],
   stats: [
     { icon: <FaUserCheck />, end: 500, suffix: "+", label: "Successful placements" },

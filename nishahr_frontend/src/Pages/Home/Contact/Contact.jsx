@@ -41,8 +41,8 @@ const getErrorMessage = (err) => {
 /* ------------------------------------------------------------------ */
 const INFO = {
     corporate: "314, K P Land Mark, Vasna Bhayali Road, Vadodara",
-    address: "A 21, Gokuldham Society, Kathwada Road, Nava Naroda, Ahmedabad - 382330",
-    email: "nishaenterprise1991@gmail.com",
+    // address: "A 21, Gokuldham Society, Kathwada Road, Nava Naroda, Ahmedabad - 382330",
+    email: "info@nishaent.in",
     phoneShow: "+91 89800 07848",
     phoneTel: "+918980007848",
     timing: "Mon - Sat, 9:30 AM - 6:00 PM",
@@ -211,7 +211,7 @@ const Contact = ({ onRegisterClick }) => {
                         <p className="ct__infoText">Walk in, call or write to us. We are always happy to help.</p>
 
                         <ul className="ct__list">
-                            <li>
+                            {/* <li>
                                 <a className="ct__row" href={mapUrl(INFO.address)} target="_blank" rel="noopener noreferrer">
                                     <span className="ct__rowIcon">
                                         <FaMapMarkerAlt />
@@ -223,7 +223,7 @@ const Contact = ({ onRegisterClick }) => {
                                     </span>
                                     <FaArrowRight className="ct__rowArrow" />
                                 </a>
-                            </li>
+                            </li> */}
 
                             <li>
                                 <a className="ct__row" href={mapUrl(INFO.corporate)} target="_blank" rel="noopener noreferrer">
@@ -283,7 +283,7 @@ const Contact = ({ onRegisterClick }) => {
                             </li>
                         </ul>
 
-                        {/* <div className="ct__social">
+                        <div className="ct__social">
                             <span>Follow us</span>
                             <div>
                                 {SOCIALS.map((s) => (
@@ -292,7 +292,7 @@ const Contact = ({ onRegisterClick }) => {
                                     </a>
                                 ))}
                             </div>
-                        </div> */}
+                        </div>
                     </aside>
 
                     {/* RIGHT: form */}

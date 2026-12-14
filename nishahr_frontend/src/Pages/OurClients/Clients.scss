@@ -1,0 +1,255 @@
+@import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap");
+
+$navy: #0b2a5b;
+$navy-deep: #071a3d;
+$gold: #c9a227;
+$gold-dark: #a8861f;
+$gold-light: #e6c65a;
+$white: #ffffff;
+$ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+.cl {
+    --cw: 210px;
+    --gap: 24px;
+    overflow: hidden;
+    padding: 60px 0 56px;
+    /* stays white so it joins the footer CTA band */
+    background: linear-gradient(180deg, #f4f7fc 0%, #ffffff 70%);
+    color: $navy;
+    text-align: center;
+
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    &__head {
+        padding: 0 16px;
+    }
+
+    &__tagline {
+        margin: 0 0 6px;
+        font: 600 clamp(1.5rem, 3vw, 2.1rem) / 1.3 "Dancing Script", cursive;
+        color: $gold-dark;
+    }
+
+    &__title {
+        margin: 0;
+        font: 700 clamp(1.7rem, 3.4vw, 2.6rem) / 1.2 "Poppins", sans-serif;
+
+        em {
+            font-style: normal;
+            color: $gold;
+        }
+    }
+
+    &__stage {
+        position: relative;
+        height: 280px;
+        margin-top: 24px;
+        touch-action: pan-y;
+        user-select: none;
+    }
+
+    /* ---------- heartbeat line ---------- */
+    &__ecg {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 100%;
+        height: 160px;
+        transform: translateY(-50%);
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+
+        path {
+            vector-effect: non-scaling-stroke;
+        }
+    }
+
+    &__ecgBase {
+        stroke: rgba($gold, 0.3);
+        stroke-width: 2;
+    }
+
+    &__ecgPulse {
+        stroke: $gold;
+        stroke-width: 3;
+        stroke-dasharray: 120 880;
+        animation: clPulse 3.6s linear infinite;
+    }
+
+    &__track {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* ---------- cards ---------- */
+    &__card {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: var(--cw);
+        height: 190px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        padding: 18px 14px;
+        border-radius: 22px;
+        background: $white;
+        border: 1.5px solid rgba($navy, 0.1);
+        box-shadow: 0 14px 34px rgba($navy, 0.1);
+        cursor: pointer;
+        transform: translate(calc(-50% + var(--o) * (var(--cw) + var(--gap))), -50%) scale(0.92);
+        transition: transform 0.8s $ease, opacity 0.6s, box-shadow 0.4s, border-color 0.4s;
+
+        &:hover {
+            border-color: $gold;
+        }
+
+        &.is-far {
+            opacity: 0.55;
+        }
+
+        &.is-hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        &.is-active {
+            z-index: 2;
+            border: 2px solid $gold;
+            box-shadow: 0 24px 50px rgba($gold, 0.32);
+            transform: translate(-50%, -54%) scale(1.14);
+        }
+    }
+
+    /* same box for every logo, so wide and tall ones look balanced */
+    &__logo {
+        width: 100%;
+        height: 84px;
+        display: grid;
+        place-items: center;
+        font-size: 40px;
+        color: $gold;
+
+        img {
+            max-width: 100%;
+            max-height: 84px;
+            object-fit: contain;
+        }
+    }
+
+    &__name {
+        min-height: 40px;
+        display: grid;
+        place-items: center;
+        font: 600 14px / 1.4 "Poppins", sans-serif;
+        overflow-wrap: anywhere;
+    }
+
+    /* ---------- controls ---------- */
+    &__nav {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+    }
+
+    &__arrow {
+        flex-shrink: 0;
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        border: 1.5px solid rgba($gold, 0.7);
+        background: $white;
+        color: $navy;
+        cursor: pointer;
+        transition: background 0.3s, transform 0.35s $ease, box-shadow 0.3s;
+
+        &:hover,
+        &:focus-visible {
+            color: $navy-deep;
+            background: linear-gradient(135deg, $gold-light, $gold);
+            box-shadow: 0 10px 22px rgba($gold, 0.4);
+            transform: translateY(-3px);
+        }
+    }
+
+    &__dots {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+
+        button {
+            width: 8px;
+            height: 8px;
+            padding: 0;
+            border: 0;
+            border-radius: 999px;
+            background: rgba($navy, 0.2);
+            cursor: pointer;
+            transition: width 0.4s $ease, background 0.3s;
+
+            &.is-on {
+                width: 24px;
+                background: $gold;
+            }
+        }
+    }
+
+    @media (max-width: 767px) {
+        --cw: 170px;
+        --gap: 12px;
+        padding: 48px 0 44px;
+
+        &__stage {
+            height: 250px;
+        }
+
+        &__card {
+            height: 176px;
+            padding: 14px 8px;
+        }
+
+        &__name {
+            font-size: 12px;
+        }
+
+        &__dots {
+            gap: 5px;
+
+            button.is-on {
+                width: 18px;
+            }
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &__ecgPulse {
+            animation: none;
+        }
+
+        &__card {
+            transition: none;
+        }
+    }
+}
+
+@keyframes clPulse {
+    from {
+        stroke-dashoffset: 1000;
+    }
+
+    to {
+        stroke-dashoffset: 0;
+    }
+}
