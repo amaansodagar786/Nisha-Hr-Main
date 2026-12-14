@@ -40,13 +40,14 @@ const getErrorMessage = (err) => {
 /* CONTACT INFO                                                        */
 /* ------------------------------------------------------------------ */
 const INFO = {
+    corporate: "314, K P Land Mark, Vasna Bhayali Road, Vadodara",
     address: "A 21, Gokuldham Society, Kathwada Road, Nava Naroda, Ahmedabad - 382330",
     email: "nishaenterprise1991@gmail.com",
     phoneShow: "+91 89800 07848",
     phoneTel: "+918980007848",
     timing: "Mon - Sat, 9:30 AM - 6:00 PM",
 };
-const MAP_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(INFO.address)}`;
+const mapUrl = (place) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}`;
 
 /* social links: replace with the client's real pages */
 const SOCIALS = [
@@ -211,13 +212,27 @@ const Contact = ({ onRegisterClick }) => {
 
                         <ul className="ct__list">
                             <li>
-                                <a className="ct__row" href={MAP_URL} target="_blank" rel="noopener noreferrer">
+                                <a className="ct__row" href={mapUrl(INFO.address)} target="_blank" rel="noopener noreferrer">
                                     <span className="ct__rowIcon">
                                         <FaMapMarkerAlt />
                                     </span>
                                     <span className="ct__rowBody">
-                                        <small>Visit us</small>
+                                        <small>Registered Office</small>
                                         <strong>{INFO.address}</strong>
+                                        <em>Open in Google Maps</em>
+                                    </span>
+                                    <FaArrowRight className="ct__rowArrow" />
+                                </a>
+                            </li>
+
+                            <li>
+                                <a className="ct__row" href={mapUrl(INFO.corporate)} target="_blank" rel="noopener noreferrer">
+                                    <span className="ct__rowIcon">
+                                        <FaBuilding />
+                                    </span>
+                                    <span className="ct__rowBody">
+                                        <small>Corporate Office</small>
+                                        <strong>{INFO.corporate}</strong>
                                         <em>Open in Google Maps</em>
                                     </span>
                                     <FaArrowRight className="ct__rowArrow" />
@@ -268,7 +283,7 @@ const Contact = ({ onRegisterClick }) => {
                             </li>
                         </ul>
 
-                        <div className="ct__social">
+                        {/* <div className="ct__social">
                             <span>Follow us</span>
                             <div>
                                 {SOCIALS.map((s) => (
@@ -277,7 +292,7 @@ const Contact = ({ onRegisterClick }) => {
                                     </a>
                                 ))}
                             </div>
-                        </div>
+                        </div> */}
                     </aside>
 
                     {/* RIGHT: form */}

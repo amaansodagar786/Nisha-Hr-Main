@@ -358,7 +358,7 @@ $grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' wid
         a,
         .ft__cStatic {
             display: flex;
-            align-items: flex-start;
+            align-items: center;
             gap: 14px;
             color: inherit;
             text-decoration: none;
@@ -413,8 +413,8 @@ $grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' wid
 
     /* ---------- registered office + GSTIN strip ---------- */
     &__reg {
-        display: flex;
-        align-items: stretch;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         margin: 40px 0 8px;
         border: 1px solid rgba($gold, 0.55);
         border-radius: 20px;
@@ -439,8 +439,12 @@ $grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' wid
         transition: background 0.35s;
 
         &:first-child {
-            flex: 1;
-            border-radius: 19px 0 0 19px;
+            border-radius: 19px 0 0 0;
+        }
+
+        &--corp {
+            border-left: 1px solid rgba($gold, 0.4);
+            border-radius: 0 19px 0 0;
         }
 
         /* shine sweep */
@@ -477,9 +481,12 @@ $grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' wid
             outline-offset: -4px;
         }
 
+        /* full width row below both offices */
         &--gst {
-            border-left: 1px solid rgba($gold, 0.4);
-            border-radius: 0 19px 19px 0;
+            grid-column: 1 / -1;
+            justify-content: center;
+            border-top: 1px solid rgba($gold, 0.4);
+            border-radius: 0 0 19px 19px;
         }
     }
 
@@ -596,20 +603,6 @@ $grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' wid
             padding-top: 130px;
         }
 
-        &__reg {
-            flex-direction: column;
-        }
-
-        &__regItem:first-child {
-            border-radius: 19px 19px 0 0;
-        }
-
-        &__regItem--gst {
-            justify-content: flex-start;
-            border-left: 0;
-            border-top: 1px solid rgba($gold, 0.4);
-            border-radius: 0 0 19px 19px;
-        }
 
         &__grid {
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -741,14 +734,24 @@ $grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' wid
             margin-top: 24px;
         }
 
+        &__reg {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
         &__regItem {
             flex-direction: column;
             text-align: center;
             padding: 20px 16px;
         }
 
-        &__regItem--gst {
-            justify-content: center;
+        &__regItem:first-child {
+            border-radius: 19px 19px 0 0;
+        }
+
+        &__regItem--corp {
+            border-left: 0;
+            border-top: 1px solid rgba($gold, 0.4);
+            border-radius: 0;
         }
 
         &__regValue--gst {
@@ -785,5 +788,18 @@ $grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' wid
     .ft *::after {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
+    }
+}
+
+
+
+@media (max-width: 767px) {
+
+    .ft__reg
+    {
+        .ft__cIcon
+        {
+            display: none;
+        }
     }
 }

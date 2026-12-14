@@ -14,6 +14,7 @@ import {
     FaCertificate,
     FaRegCopy,
     FaCheck,
+    FaBuilding,
 } from "react-icons/fa";
 import BackToTop from "../BackToTop/BackToTop";
 import "./Footer.scss";
@@ -52,14 +53,15 @@ const SOCIALS = [
 ];
 
 const INFO = {
+    corporate: "314, K P Land Mark, Vasna Bhayali Road, Vadodara",
     address: "A 21, Gokuldham Society, Kathwada Road, Nava Naroda, Ahmedabad - 382330",
     gstin: "24AOWPB8457J1ZD",
     email: "nishaenterprise1991@gmail.com",
     phoneShow: "+91 89800 07848",
     phoneTel: "+918980007848",
-    timing: "Mon - Sat, 9:30 AM - 6:00 PM",
+    timing: "Mon – Sat, 9:30 AM – 6:00 PM",
 };
-const MAP_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(INFO.address)}`;
+const mapUrl = (place) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}`;
 
 const goTo = (id) => {
     const el = document.getElementById(id);
@@ -208,15 +210,25 @@ const Footer = ({ onRegisterClick }) => {
                         </div>
                     </div>
 
-                    {/* registered office + GSTIN strip */}
+                    {/* registered office, corporate office + GSTIN strip */}
                     <div className="ft__reg">
-                        <a className="ft__regItem" href={MAP_URL} target="_blank" rel="noopener noreferrer">
+                        <a className="ft__regItem" href={mapUrl(INFO.address)} target="_blank" rel="noopener noreferrer">
                             <span className="ft__cIcon">
                                 <FaMapMarkerAlt />
                             </span>
                             <span>
                                 <span className="ft__regLabel">Registered Office</span>
                                 <span className="ft__regValue">{INFO.address}</span>
+                            </span>
+                        </a>
+
+                        <a className="ft__regItem ft__regItem--corp" href={mapUrl(INFO.corporate)} target="_blank" rel="noopener noreferrer">
+                            <span className="ft__cIcon">
+                                <FaBuilding />
+                            </span>
+                            <span>
+                                <span className="ft__regLabel">Corporate Office</span>
+                                <span className="ft__regValue">{INFO.corporate}</span>
                             </span>
                         </a>
 
